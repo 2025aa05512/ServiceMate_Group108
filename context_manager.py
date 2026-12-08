@@ -1,66 +1,43 @@
-import tiktoken
+"""Build the exact single text payload checked by Gemini countTokens."""
+
+
+class PromptTooLong(ValueError):
+    def __init__(self, cut_log):
+        self.cut_log = cut_log
+
 
 class ContextManager:
-    def __init__(self, max_total_tokens=3000, reserved_reply=400):
-        self.max_input = max_total_tokens - reserved_reply  # 2600
-        self.encoding = tiktoken.get_encoding("cl100k_base")
+    def __init__(self, max_total_tokens=3000, reserved_reply=400, history_limit=10):
+        self.max_input = max_total_tokens - reserved_reply
+        self.reserved_reply = reserved_reply
+        self.history_limit = history_limit
 
-    def count_tokens(self, text: str) -> int:
-        return len(self.encoding.encode(text or ""))
-
-    def build_prompt(self, system_prompt: str, tools_desc: str,
-                     memory_summary: str, recent_messages: list,
-                     current_user: str, pending: str = "") -> tuple[str, dict]:
-        """
-        Returns (final_prompt, cut_log)
-        Priority: system > tools > current > pending > memory > recent history
-        """
-        parts = {
-            "system": system_prompt,
-            "tools": tools_desc,
-            "memory": memory_summary,
-            "pending": pending,
-            "current": f"Current user message: {current_user}",
-            "history": ""
-        }
-
-        # Build history from newest
-        history_lines = []
-        for msg in reversed(recent_messages[-10:]):
-            history_lines.insert(0, f"{msg['role']}: {msg['content']}")
-
-        cut_log = {"removed": [], "kept_tokens": {}}
-
-        # Start with highest priority
-        final_parts = []
-        used = 0
-
-        for key in ["system", "tools", "current", "pending", "memory"]:
-            text = parts[key]
-            tokens = self.count_tokens(text)
-            if used + tokens <= self.max_input:
-                final_parts.append(text)
-                used += tokens
-                cut_log["kept_tokens"][key] = tokens
+    def build_prompt(self, count, instructions, current, history, memory="", observation=""):
+        removed = []
+        recent = history[-self.history_limit:] if self.history_limit else []
+        if len(history) > len(recent):
+            removed.append({"section": "history_window", "messages": len(history) - len(recent)})
+        parts = [
+            ("instructions", instructions),
+            ("current", current),
+            ("observation", observation),
+            ("memory", memory),
+            *[("history", f"{msg['role']}: {msg['content']}") for msg in recent],
+        ]
+        while True:
+            prompt = "\n\n".join(value for _, value in parts if value)
+            tokens = count(prompt)
+            report = {
+                "removed": removed, "kept": [name for name, value in parts if value],
+                "total_input_tokens": tokens, "reserved_reply": self.reserved_reply,
+                "max_input_tokens": self.max_input,
+            }
+            if tokens <= self.max_input:
+                return prompt, report
+            for index, (name, value) in enumerate(parts):
+                if name in {"history", "memory"} and value:
+                    removed.append({"section": name})
+                    parts.pop(index)
+                    break
             else:
-                cut_log["removed"].append(key)
-
-        # Add as much history as possible
-        remaining = self.max_input - used
-        history_text = ""
-        for line in reversed(history_lines):
-            t = self.count_tokens(line + "\n")
-            if t <= remaining:
-                history_text = line + "\n" + history_text
-                remaining -= t
-            else:
-                cut_log["removed"].append("older_history")
-                break
-
-        if history_text:
-            final_parts.append("Recent conversation:\n" + history_text)
-            cut_log["kept_tokens"]["history"] = self.count_tokens(history_text)
-
-        final_prompt = "\n\n".join(final_parts)
-        cut_log["total_input_tokens"] = self.count_tokens(final_prompt)
-        return final_prompt, cut_log
+                raise PromptTooLong(report)

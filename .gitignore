@@ -1,8 +1,12 @@
 .env
+.venv/
+venv/
 __pycache__/
 *.pyc
 *.db
+*.db-*
 .DS_Store
 .streamlit/secrets.toml
 logs/*.jsonl
 logs/*.log
+tests/test_results.json

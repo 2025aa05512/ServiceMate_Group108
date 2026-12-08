@@ -2,19 +2,24 @@ from database.db import get_connection, init_db
 
 def seed():
     init_db()
-    with get_connection() as conn:
+    with get_connection(write=True) as conn:
+        if conn.execute("SELECT 1 FROM demo_seed WHERE id = 1").fetchone():
+            return
+        conn.execute("INSERT INTO demo_seed(id) VALUES (1)")
+        if conn.execute("SELECT 1 FROM employees LIMIT 1").fetchone():
+            return
         # Employees
         conn.executemany("""
             INSERT OR IGNORE INTO employees (name, email, customer_id)
             VALUES (?, ?, ?)
         """, [
-            ("Arun Kumar", "arun@gmail.com", "EMP001"),
-            ("Priya Sharma", "priya@gmail.com", "EMP002"),
-            ("Rahul Raj", "rahul@gmail.com", "EMP003"),
-            ("Dharini", "dharini@gmail.com", "EMP004"),
-            ("Meghana", "meghana@gmail.com", "EMP005"),
-            ("Neha", "neha@gmail.com", "EMP006"),
-            ("Nikhitha", "nikhitha@gmail.com", "EMP007"),
+            ("Demo Employee 001", "emp001@example.test", "EMP001"),
+            ("Demo Employee 002", "emp002@example.test", "EMP002"),
+            ("Demo Employee 003", "emp003@example.test", "EMP003"),
+            ("Demo Employee 004", "emp004@example.test", "EMP004"),
+            ("Demo Employee 005", "emp005@example.test", "EMP005"),
+            ("Demo Employee 006", "emp006@example.test", "EMP006"),
+            ("Demo Employee 007", "emp007@example.test", "EMP007"),
         ])
 
         # Rooms

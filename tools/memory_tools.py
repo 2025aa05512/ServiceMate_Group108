@@ -1,5 +1,4 @@
 from database.db import get_connection
-import json
 
 def get_employee_memory(customer_id: str) -> str:
     """Retrieve all memories for a customer."""
@@ -9,19 +8,25 @@ def get_employee_memory(customer_id: str) -> str:
             SELECT memory_type, memory_value, created_at
             FROM customer_memory
             WHERE customer_id = ?
-            ORDER BY created_at DESC
+            ORDER BY memory_id DESC
         """, (customer_id,))
         rows = cur.fetchall()
         if not rows:
             return "No previous memories found for this employee."
         memories = [{"memory_type": r["memory_type"], "memory_value": r["memory_value"]} for r in rows]
-        return json.dumps(memories, ensure_ascii=False)
+        return "\n".join(f"{m['memory_type']}: {m['memory_value']}" for m in memories)
 
 def update_memory(customer_id: str, memory_type: str, memory_value: str) -> str:
     """Add or update a memory fact."""
-    with get_connection() as conn:
+    with get_connection(write=True) as conn:
         cur = conn.cursor()
-        # Simple approach: insert new (or you can upsert)
+        if memory_type == "preference":
+            cur.execute("DELETE FROM customer_memory WHERE customer_id = ? AND memory_type = ?",
+                        (customer_id, memory_type))
+        elif cur.execute("""
+            SELECT 1 FROM customer_memory WHERE customer_id = ? AND memory_type = ? AND memory_value = ?
+        """, (customer_id, memory_type, memory_value)).fetchone():
+            return "This event is already saved."
         cur.execute("""
             INSERT INTO customer_memory (customer_id, memory_type, memory_value)
             VALUES (?, ?, ?)

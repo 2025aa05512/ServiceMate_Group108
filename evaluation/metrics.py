@@ -7,7 +7,6 @@ needed for the report (Tasks 2, 3, 5, 7).
 
 import json
 import os
-from collections import defaultdict
 from typing import List, Dict
 
 
@@ -33,6 +32,8 @@ def summarise(events: List[Dict]) -> Dict:
     summary = {
         "total_events": len(events),
         "llm_calls": 0,
+        "count_calls": 0,
+        "total_thinking_tokens": 0,
         "tool_calls": 0,
         "confirmations": 0,
         "errors": 0,
@@ -44,11 +45,16 @@ def summarise(events: List[Dict]) -> Dict:
     for e in events:
         etype = e.get("type", "")
 
-        if etype == "llm":
+        if etype == "llm" and e.get("operation") == "count_tokens":
+            summary["count_calls"] += 1
+            summary["errors"] += e.get("status") == "error"
+        elif etype == "llm":
+            summary["errors"] += e.get("status") == "error"
+            summary["total_thinking_tokens"] += e.get("thinking_tokens", 0)
             summary["llm_calls"] += 1
             summary["total_input_tokens"] += e.get("input_tokens", 0)
             summary["total_output_tokens"] += e.get("output_tokens", 0)
-            if e.get("cut_log"):
+            if e.get("cut_log", {}).get("removed"):
                 summary["context_cuts"] += 1
 
         elif etype == "tool":
@@ -86,6 +92,7 @@ def print_summary(log_path: str):
     print(f"Log file          : {log_path}")
     print(f"Total events      : {s['total_events']}")
     print(f"LLM calls         : {s['llm_calls']}")
+    print(f"Count-token calls  : {s['count_calls']}")
     print(f"Tool calls        : {s['tool_calls']}")
     print(f"Confirmations     : {s['confirmations']}")
     print(f"Errors            : {s['errors']}")
@@ -98,7 +105,7 @@ def print_summary(log_path: str):
 if __name__ == "__main__":
     # Example usage – change the path to your actual log
     import glob
-    logs = sorted(glob.glob("logs/servicemate_*.jsonl"))
+    logs = sorted(glob.glob(os.path.join(os.getenv("SERVICEMATE_LOG_DIR", "logs"), "servicemate_*.jsonl")))
     if logs:
         print_summary(logs[-1])   # most recent log
     else:

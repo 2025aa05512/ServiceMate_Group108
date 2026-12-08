@@ -1,26 +1,40 @@
-import sqlite3
 import os
+import sqlite3
 from contextlib import contextmanager
+from contextvars import ContextVar
+from pathlib import Path
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "servicemate.db")
+DB_PATH = os.getenv("SERVICEMATE_DB_PATH", str(Path(__file__).with_name("servicemate.db")))
+_active_transaction = ContextVar("active_transaction", default=None)
+
 
 @contextmanager
-def get_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+def get_connection(*, write=False):
+    existing = _active_transaction.get()
+    if existing is not None:
+        yield existing
+        return
+
+    connection = sqlite3.connect(DB_PATH)
+    connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
+    token = None
     try:
-        yield conn
-        conn.commit()
+        if write:
+            connection.execute("BEGIN IMMEDIATE")
+            token = _active_transaction.set(connection)
+        yield connection
+        connection.commit()
     except Exception:
-        conn.rollback()
+        connection.rollback()
         raise
     finally:
-        conn.close()
+        if token is not None:
+            _active_transaction.reset(token)
+        connection.close()
+
 
 def init_db():
-    with open(os.path.join(os.path.dirname(__file__), "schema.sql"), "r") as f:
-        schema = f.read()
-    with get_connection() as conn:
-        conn.executescript(schema)
-    print("Database initialized successfully")
+    schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+    with get_connection() as connection:
+        connection.executescript(schema)
