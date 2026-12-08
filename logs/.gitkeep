@@ -1,0 +1,2 @@
+# This file keeps the logs/ directory in git.
+# Actual log files (*.jsonl) are ignored by .gitignore.
