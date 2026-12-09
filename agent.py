@@ -611,7 +611,7 @@ class ServiceMateAgent:
                 "status": "validated"
             })
             except (ValueError, TypeError, KeyError):
-            log_event("validation", {
+                log_event("validation", {
                 "status": "invalid",
                 "reason": "JSON or schema validation failed"
             })
@@ -654,21 +654,21 @@ class ServiceMateAgent:
                 return last_outcome or "Please tell me which room or action you’d like to use."
             seen.add(fingerprint)
             if name in READ_TOOLS:
-            try:
-                result = self._call(name, args)
+                try:
+                    result = self._call(name, args)
 
-            except sqlite3.Error:
-                observation = (
-                    f"Tool {name} failed because the database was unavailable. "
-                    "Do not claim that the request succeeded. "
-                    "Choose a different safe action, or explain that the information "
-                    "cannot currently be retrieved."
-                )
-                last_outcome = (
-                    "I could not retrieve the information because the database "
-                    "operation failed. No change was made."
-                )
-                continue
+                except sqlite3.Error:
+                    observation = (
+                        f"Tool {name} failed because the database was unavailable. "
+                        "Do not claim that the request succeeded. "
+                        "Choose a different safe action, or explain that the information "
+                        "cannot currently be retrieved."
+                    )
+                    last_outcome = (
+                        "I could not retrieve the information because the database "
+                        "operation failed. No change was made."
+                    )
+                    continue
 
             if name == "list_my_bookings":
                 return self._format_bookings(result)
