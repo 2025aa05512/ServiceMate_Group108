@@ -84,6 +84,19 @@ class ServiceMateAgent:
             if "customer_id" in params:
                 arguments["customer_id"] = identity["current_customer_id"]
             return tool(**arguments)
+            log_event("lifecycle", {
+            "stage": "act",
+            "tool": name,
+            "status": "success"
+        })
+
+            log_event("lifecycle", {
+            "stage": "observe",
+            "tool": name,
+            "status": "result_received"
+        })
+
+            return result
         except Exception:
             status = "error"
             raise
@@ -394,11 +407,32 @@ class ServiceMateAgent:
         self.context_cuts = []
         self.clear_history = False
         with log_turn():
-            try:
-                return self._run(user_message.strip(), history, confirmation_id)
-            except sqlite3.Error:
-                log_event("error", {"stage": "database"})
-                return "The database operation could not complete. Please try again."
+            log_event("lifecycle", {
+        "stage": "understand",
+        "status": "started"
+    })
+
+    try:
+        answer = self._run(
+            user_message.strip(),
+            history,
+            confirmation_id
+        )
+
+        log_event("lifecycle", {
+            "stage": "respond",
+            "status": "completed"
+        })
+
+        return answer
+
+    except sqlite3.Error:
+        log_event("error", {"stage": "database"})
+        log_event("lifecycle", {
+            "stage": "respond",
+            "status": "database_error"
+        })
+        return "The database operation could not complete. Please try again."
 
     def _run(self, user_message, history, confirmation_id):
         if not user_message:
@@ -504,6 +538,15 @@ class ServiceMateAgent:
             raw = self.client.generate(prompt, cut_log=cuts)
             try:
                 action = self._parse(raw)
+                log_event("lifecycle", {
+                "stage": "plan",
+                "action_type": (
+                    "reply" if "reply" in action
+                    else "room_request" if "room_request" in action
+                    else action["tool"]
+                ),
+                "status": "validated"
+            })
             except ValueError:
                 log_event("validation", {"status": "invalid"})
                 observation = "The previous response failed validation. Return one valid JSON object."
