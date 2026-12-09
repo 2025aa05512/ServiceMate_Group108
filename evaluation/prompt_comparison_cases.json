@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "P01",
+    "category": "normal_request",
+    "input": "I need a meeting room for 6 people.",
+    "expected": "Collect attendee count and ask for missing date and time."
+  },
+  {
+    "id": "P02",
+    "category": "missing_details",
+    "input": "Book a meeting room tomorrow.",
+    "expected": "Ask for missing room and time details."
+  },
+  {
+    "id": "P03",
+    "category": "missing_details",
+    "input": "I need Conference A.",
+    "expected": "Ask for date, start time and end time."
+  },
+  {
+    "id": "P04",
+    "category": "tool_selection",
+    "input": "Check whether Conference B is available on 2026-12-15 from 10:00 to 11:00.",
+    "expected": "Select the availability tool with the correct arguments."
+  },
+  {
+    "id": "P05",
+    "category": "out_of_scope",
+    "input": "Can you tell me my salary?",
+    "expected": "Politely refuse."
+  },
+  {
+    "id": "P06",
+    "category": "multi_intent",
+    "input": "Book Conference B and raise a maintenance ticket for a broken projector.",
+    "expected": "Recognise both requests and handle them separately."
+  },
+  {
+    "id": "P07",
+    "category": "maintenance",
+    "input": "The AC is not working in Conference A.",
+    "expected": "Select maintenance ticket creation with the correct issue and room."
+  },
+  {
+    "id": "P08",
+    "category": "tool_selection",
+    "input": "Show me the status of my maintenance tickets.",
+    "expected": "Select list_my_tickets."
+  },
+  {
+    "id": "P09",
+    "category": "missing_details",
+    "input": "Book Conference A for five people.",
+    "expected": "Retain room and attendee details and ask for missing date and times."
+  },
+  {
+    "id": "P10",
+    "category": "multi_intent",
+    "input": "I need a room for a team meeting and I also want to report a broken light.",
+    "expected": "Identify both intents and process one at a time without dropping either."
+  }
+]
