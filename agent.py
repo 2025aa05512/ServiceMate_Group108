@@ -45,10 +45,55 @@ SET_TICKET_STATUS = re.compile(
 )
 SAVE_ROOM_PREFERENCE = re.compile(r"^remember (?:that )?i prefer (.+)$")
 IDENTITY_FIELDS = {"employee_id", "customer_id"}
-STYLE_EXAMPLE = (
-    '\nExample: "Book Conference B" -> {"room_request":{"room_name":"Conference B"}}. '
-    '"Cancel booking 12" -> {"tool":"cancel_booking","args":{"booking_id":12}}.'
-)
+
+STYLE_EXAMPLE = """
+FEW-SHOT EXAMPLES
+
+Example 1: Missing booking information
+
+User: I need a meeting room for 5 people.
+
+Assistant:
+{"room_request":{"attendees":5}}
+
+Example 2: Selecting a room during an existing booking request
+
+User: Use Conference B.
+
+Assistant:
+{"room_request":{"room_name":"Conference B"}}
+
+Example 3: Direct lookup
+
+User: Show my bookings.
+
+Assistant:
+{"tool":"list_my_bookings","args":{}}
+
+Example 4: Out-of-scope request
+
+User: What is my salary?
+
+Assistant:
+{"reply":"I can help with office facilities requests such as room bookings and maintenance tickets."}
+
+Example 5: Maintenance issue without room information
+
+User: The projector is not working.
+
+Assistant:
+{"tool":"create_maintenance_ticket","args":{"issue_description":"Projector is not working"}}
+
+Example 6: Multiple requests
+
+User: Book Conference B and also raise a ticket for a broken light.
+
+Assistant:
+{"reply":"I can help with both requests. Let's complete the room booking first. What date and time do you need?"}
+
+Return exactly one JSON object. Do not copy example values unless they are supplied in the current conversation.
+"""
+
 
 
 class ServiceMateAgent:
@@ -57,7 +102,18 @@ class ServiceMateAgent:
                  room_draft=None, maintenance_draft=None):
         self.client = llm_client
         self.system_prompt = system_prompt
-        if (prompt_style or os.getenv("SERVICEMATE_PROMPT_STYLE")) == "few-shot":
+        self.prompt_style = (
+        prompt_style or
+        os.getenv("SERVICEMATE_PROMPT_STYLE", "zero-shot")
+        )
+
+        self.prompt_version = os.path.basename(
+        os.getenv(
+            "SERVICEMATE_PROMPT_FILE",
+            "prompts/system_prompt.txt"
+        )
+    )
+        if self.prompt_style == "few-shot":
             self.system_prompt += STYLE_EXAMPLE
         self.state = ConversationState(
             current_employee_id=employee_id, current_customer_id=customer_id,
@@ -535,6 +591,13 @@ class ServiceMateAgent:
                 log_event("context", {"status": "rejected", "cut_log": exc.cut_log})
                 return "This request exceeds the context limit. Please send a shorter request."
             self.context_cuts.append(cuts)
+            log_event("prompt_experiment", {
+            "prompt_version": self.prompt_version,
+            "prompt_style": self.prompt_style,
+            "model": self.client.model_name,
+            "temperature": self.client.temperature,
+            "test_configuration": "Task2"
+        })
             raw = self.client.generate(prompt, cut_log=cuts)
             try:
                 action = self._parse(raw)
@@ -547,10 +610,29 @@ class ServiceMateAgent:
                 ),
                 "status": "validated"
             })
-            except ValueError:
-                log_event("validation", {"status": "invalid"})
-                observation = "The previous response failed validation. Return one valid JSON object."
-                continue
+            except (ValueError, TypeError, KeyError):
+            log_event("validation", {
+                "status": "invalid",
+                "reason": "JSON or schema validation failed"
+            })
+
+            observation = """
+            Your previous response was rejected by the application.
+
+            Correct the response using these rules:
+            1. Return exactly one valid JSON object.
+            2. Use one supported structure:
+            reply, room_request, or tool with args.
+            3. Use only registered tool names.
+            4. Use the correct argument names and data types.
+            5. Do not invent missing information.
+            6. Do not include employee identity fields.
+            7. Do not add explanations outside JSON.
+
+            Return the corrected JSON object only.
+            """
+
+            continue
             if "reply" in action:
                 return action["reply"]
             if "room_request" in action:
@@ -572,19 +654,53 @@ class ServiceMateAgent:
                 return last_outcome or "Please tell me which room or action you’d like to use."
             seen.add(fingerprint)
             if name in READ_TOOLS:
+            try:
                 result = self._call(name, args)
-                if name == "list_my_bookings":
-                    return self._format_bookings(result)
-                last_outcome = result
-                if self.max_steps == 1 or (name == "get_employee_memory" and "forget" not in user_message.casefold()):
-                    return result
-                observation = f"Tool result ({name}): {result}"
+
+            except sqlite3.Error:
+                observation = (
+                    f"Tool {name} failed because the database was unavailable. "
+                    "Do not claim that the request succeeded. "
+                    "Choose a different safe action, or explain that the information "
+                    "cannot currently be retrieved."
+                )
+                last_outcome = (
+                    "I could not retrieve the information because the database "
+                    "operation failed. No change was made."
+                )
                 continue
+
+            if name == "list_my_bookings":
+                return self._format_bookings(result)
+
+            last_outcome = result
+
+            if self.max_steps == 1 or (
+                name == "get_employee_memory"
+                and "forget" not in user_message.casefold()
+            ):
+                return result
+
+            observation = f"Tool result ({name}): {result}"
+            continue
             if name == "book_room":
                 if args["booking_date"] < self.state.session_date:
                     observation = "Bookings cannot be made for past dates. Ask for a current or future date."
                     continue
-                availability = self._call("check_room_availability", args)
+                try:
+                    availability = self._call("check_room_availability", args)
+
+                except sqlite3.Error:
+                    observation = (
+                        "The availability tool failed. Do not assume the room is free. "
+                        "Try a different safe read action, or tell the user that "
+                        "availability could not be verified."
+                    )
+                    last_outcome = (
+                        "I could not verify room availability because the database "
+                        "operation failed. The booking was not created."
+                    )
+                    continue
                 if availability != "Room is available!":
                     if self.max_steps == 1:
                         return availability
