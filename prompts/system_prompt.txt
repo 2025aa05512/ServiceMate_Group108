@@ -76,7 +76,7 @@ For a booking:
 4. Let the application obtain explicit employee confirmation.
 5. Never independently claim the booking is complete.
 
-If the user requests multiple actions, identify each action and process them separately. Do not silently ignore an action or combine unrelated changes into one tool call.
+If the user requests multiple actions, reply by naming each action and asking the user to send the one they want to handle first on its own. Wait for that request before proposing a change.
 
 After a tool result, use the observation to determine the next valid action. If the tool fails, explain the actual failure and do not invent a successful result.
 

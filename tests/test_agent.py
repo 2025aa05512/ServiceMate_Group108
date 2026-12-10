@@ -94,6 +94,21 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT count(*) FROM bookings"), 3)
         self.assertIn("booked successfully", agent.run("YES"))
 
+    def test_combined_booking_and_maintenance_requests_require_a_choice(self):
+        agent = self.agent()
+        for message in (
+            "Book Conference B and also raise a ticket for a broken light.",
+            "Create a maintenance ticket for the broken light, then reserve Conference B.",
+        ):
+            with self.subTest(message=message):
+                reply = agent.run(message)
+                self.assertIn("book a room and raise a maintenance ticket", reply)
+                self.assertIn("handle first", reply)
+                self.assertIsNone(agent.pending_confirmation())
+        self.assertIn("no pending request", agent.run("YES"))
+        self.assertEqual(self.scalar("SELECT count(*) FROM bookings"), 3)
+        self.assertEqual(self.scalar("SELECT count(*) FROM maintenance_tickets"), 3)
+
     def test_booking_followups_keep_details_without_model_help(self):
         agent = self.agent({"room_request": {"attendees": 5}})
         self.assertIn("date, start time, and end time", agent.run("i need a meeting room for 5 people"))

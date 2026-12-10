@@ -47,6 +47,12 @@ SET_TICKET_STATUS = re.compile(
     r"(?: id)?\s*#?\s*([1-9]\d{0,17})(?: status)? (?:as|to) (open|in[ _]progress|resolved|cancelled)$"
 )
 SAVE_ROOM_PREFERENCE = re.compile(r"^remember (?:that )?i prefer (.+)$")
+BOOKING_REQUEST = re.compile(r"\b(?:book|reserve)\s+(?!a ticket\b|a maintenance ticket\b)\w")
+MAINTENANCE_REQUEST = re.compile(
+    r"\b(?:(?:raise|create|open|submit|file|log) (?:a |an |the )?(?:maintenance )?ticket"
+    r"|report (?:a |an |the )?(?:broken|faulty|maintenance|issue|problem))\b"
+)
+REQUEST_JOIN = re.compile(r"\b(?:and(?: also| then)?|also|then)\b")
 IDENTITY_FIELDS = {"employee_id", "customer_id"}
 
 STYLE_EXAMPLE = """
@@ -92,7 +98,7 @@ Example 6: Multiple requests
 User: Book Conference B and also raise a ticket for a broken light.
 
 Assistant:
-{"reply":"I can help with both requests. Let's complete the room booking first. What date and time do you need?"}
+{"reply":"You asked to book a room and raise a maintenance ticket. Please send the request you want to handle first on its own."}
 
 Return exactly one JSON object. Do not copy example values unless they are supplied in the current conversation.
 """
@@ -497,6 +503,16 @@ class ServiceMateAgent:
             ).fetchone():
                 return "Select a valid employee account."
         normalized = " ".join(user_message.casefold().rstrip("?.!").split())
+        requests = REQUEST_JOIN.split(normalized)
+        if any(
+            left != right
+            for left, request in enumerate(requests) if BOOKING_REQUEST.search(request)
+            for right, other in enumerate(requests) if MAINTENANCE_REQUEST.search(other)
+        ):
+            return (
+                "You asked to book a room and raise a maintenance ticket. "
+                "Please send the request you want to handle first on its own."
+            )
         slot = explicit_availability_slot(user_message, self.state.session_date)
         if slot and (room := self._chosen_room(slot["room_name"])):
             slot["room_name"] = room
