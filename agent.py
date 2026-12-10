@@ -296,7 +296,12 @@ class ServiceMateAgent:
     def _keep_slot(self, details):
         self.room_draft.clear()
         self.room_draft.update({key: value for key, value in details.items() if key != "room_name"})
-        return "Room proposal discarded. I’ve kept your date, time, and group size. Which room would you like instead?"
+        if details.get("room_name"):
+            self.room_draft["declined_room"] = details["room_name"]
+        return (
+            "Room proposal discarded. I’ve kept your date and time. You can ask for available alternatives, "
+            "choose a room, or ask me to pick one for the same slot."
+        )
 
     def _offer_available_slot(self, slot):
         summary = f"{slot['room_name']} is available on {describe_slot(slot)}."
@@ -404,7 +409,7 @@ class ServiceMateAgent:
             self.maintenance_draft.clear()
         return self.confirmation_text(action)
 
-    def _prepare_room_request(self, memory=""):
+    def _prepare_room_request(self, memory="", *, list_options=False, exclude_room=None):
         draft = self.room_draft
         with get_connection() as connection:
             candidates = [row["room_name"] for row in connection.execute(
@@ -428,12 +433,13 @@ class ServiceMateAgent:
         if draft["end_time"] <= draft["start_time"]:
             draft.pop("end_time")
             return "The end time needs to be after the start time. What time should the meeting end?"
-        room = draft.get("room_name")
-        slot = {key: value for key, value in draft.items() if key != "room_name"}
+        room = None if list_options else draft.get("room_name")
+        excluded_room = draft.get("declined_room") or draft.get("room_name")
+        slot = {key: draft[key] for key in FIELDS if key != "room_name" and key in draft}
         if room:
             result = self._call("check_room_availability", {**slot, "room_name": room})
             if result == "Room is available!":
-                return self._stage_action({"tool": "book_room", "args": dict(draft)})
+                return self._stage_action({"tool": "book_room", "args": {**slot, "room_name": room}})
         preferred = next(
             (name for name in candidates if f"preference: prefers {name}".casefold()
              in memory.casefold().splitlines()), None,
@@ -443,16 +449,21 @@ class ServiceMateAgent:
             candidates.insert(0, preferred)
         available = []
         for name in candidates:
-            if room and name.casefold() == room.casefold():
+            if name in (room, excluded_room, exclude_room):
                 continue
             args = {**slot, "room_name": name}
             if self._call("check_room_availability", args) == "Room is available!":
-                if not room:
+                if not room and not list_options:
                     return self._stage_action({"tool": "book_room", "args": args})
                 available.append(name)
                 if len(available) == 3:
                     break
         if available:
+            if list_options:
+                return (
+                    f"Available on {describe_slot(draft)}: {', '.join(available)}. "
+                    "Choose a room or say “you pick”."
+                )
             return (
                 f"{room}: {result} Available on {describe_slot(draft)}: "
                 f"{', '.join(available)}. Which room would you like?"
@@ -550,12 +561,28 @@ class ServiceMateAgent:
             return "Which room is the maintenance issue in? Please give its room name."
 
         if self.room_draft:
-            normalized = user_message.casefold().rstrip("?.!")
             if normalized in {"what is missing", "what's missing", "what else do you need"}:
                 return missing_details(self.room_draft)
             if normalized in CANCEL_ROOM_REQUEST:
                 self.room_draft.clear()
                 return "Room request discarded."
+            if options := re.fullmatch(
+                r"(?:(?:what are|show me|list) (?:the )?)?"
+                r"(?:available (?:room options|options|rooms)|alternatives|other rooms)"
+                r"(?: (?:other than|besides) (.+))?",
+                normalized,
+            ):
+                excluded = options[1]
+                if excluded:
+                    excluded = self._chosen_room(excluded) or self._chosen_room(f"Conference {excluded}")
+                    if not excluded:
+                        return "Which room should I exclude? Please give its room name."
+                return self._prepare_room_request(list_options=True, exclude_room=excluded)
+            if normalized in {"you pick", "you choose", "pick one", "choose one", "pick one for me",
+                              "pick a room for me", "choose a room for me"}:
+                if room := self.room_draft.pop("room_name", None):
+                    self.room_draft["declined_room"] = room
+                return self._prepare_room_request(self._call("get_employee_memory", {}))
             room = self._chosen_room(user_message)
             details = (
                 {"room_name": room} if room

@@ -73,6 +73,27 @@ class AgentTests(unittest.TestCase):
         self.assertIn("discarded", agent.run("NO"))
         self.assertEqual(self.scalar("SELECT count(*) FROM bookings"), 3)
 
+    def test_declined_room_lists_and_picks_an_alternative_for_the_same_slot(self):
+        agent = self.agent(tool(
+            "book_room", room_name="Conference A", booking_date="2026-12-15",
+            start_time="16:00", end_time="17:00", attendees=4,
+        ))
+        self.assertIn("Conference A", agent.run("Book Conference A for me"))
+        self.assertIn("discarded", agent.run("NO"))
+        options = agent.run("What are the available options other than A?")
+        self.assertIn("16:00–17:00", options)
+        self.assertNotIn("Conference A", options)
+        self.assertIsNone(agent.pending_confirmation())
+        self.assertIn("Reply YES", agent.run("You pick"))
+        proposal = agent.pending_confirmation()["args"]
+        self.assertNotEqual(proposal["room_name"], "Conference A")
+        self.assertEqual(proposal["booking_date"], "2026-12-15")
+        self.assertEqual(proposal["start_time"], "16:00")
+        self.assertEqual(proposal["end_time"], "17:00")
+        self.assertEqual(proposal["attendees"], 4)
+        self.assertEqual(self.scalar("SELECT count(*) FROM bookings"), 3)
+        self.assertIn("booked successfully", agent.run("YES"))
+
     def test_booking_followups_keep_details_without_model_help(self):
         agent = self.agent({"room_request": {"attendees": 5}})
         self.assertIn("date, start time, and end time", agent.run("i need a meeting room for 5 people"))
