@@ -191,6 +191,23 @@ class AgentTests(unittest.TestCase):
         self.assertIn("updated", agent.run("YES"))
         self.assertEqual(self.scalar("SELECT count(*) FROM maintenance_tickets"), 4)
 
+    def test_maintenance_aliases_and_rephrased_ac_report_reuse_seeded_ticket(self):
+        description = "air conditioning in conf room A is not working"
+        agent = self.agent(
+            tool("create_maintenance_ticket", issue_description=description),
+            tool("create_maintenance_ticket", issue_description="AC is not working"),
+            tool("create_maintenance_ticket", issue_description="AC is leaking"),
+        )
+        self.assertIn("Reply YES", agent.run(description))
+        self.assertEqual(agent.pending_confirmation()["args"]["room_name"], "Conference A")
+        self.assertIn("already exists. Ticket ID: 1", agent.run("YES"))
+        self.assertIn("Which room", agent.run("AC is not working"))
+        self.assertIn("Reply YES", agent.run("Conference room A"))
+        self.assertIn("already exists. Ticket ID: 1", agent.run("YES"))
+        self.assertEqual(self.scalar("SELECT count(*) FROM maintenance_tickets"), 3)
+        self.assertIn("Reply YES", agent.run("AC is leaking in Conference A"))
+        self.assertIn("created successfully", agent.run("YES"))
+
     def test_maintenance_requires_room_after_booking(self):
         agent = self.agent(
             tool("book_room", room_name="Conference A", booking_date="2026-12-15",

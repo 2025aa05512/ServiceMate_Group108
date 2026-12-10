@@ -38,6 +38,15 @@ def room_choice(message, room_names):
     return next((name for name in room_names if name.casefold() == choice), None)
 
 
+def room_mention_pattern(room_name):
+    """Match a directory name and common aliases as complete words."""
+    name = room_name.casefold()
+    if name.startswith("conference "):
+        label = re.escape(name.removeprefix("conference "))
+        return rf"(?<!\w)(?:conference|conf)(?: room)? {label}(?!\w)"
+    return rf"(?<!\w){re.escape(name)}(?!\w)"
+
+
 def _clock(value):
     match = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*([ap]m)?", value.lower())
     hour, minute, period = match.groups()

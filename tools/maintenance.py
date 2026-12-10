@@ -1,6 +1,20 @@
+import re
+
 from database.db import get_connection
+from room_request import room_mention_pattern
 
 TICKET_STATUSES = {"open", "in_progress", "resolved", "cancelled"}
+
+
+def _issue_key(description, room_name):
+    normalized = " ".join(description.casefold().split()).rstrip(".!?")
+    without_room = re.sub(r"(?:\bin\s+)?" + room_mention_pattern(room_name), "", normalized)
+    if re.fullmatch(
+        r"(?:the )?(?:ac|a/c|air conditioning|air conditioner) (?:is )?not working",
+        " ".join(without_room.split()),
+    ):
+        return "ac not working"
+    return normalized
 
 
 def list_my_tickets(employee_id: int, ticket_id: int = 0, status: str = "") -> list[dict]:
@@ -38,13 +52,16 @@ def create_maintenance_ticket(employee_id: int, customer_id: str, issue_descript
             return "Room not found."
         room_id = room["room_id"]
 
-        existing = cur.execute("""
-            SELECT ticket_id FROM maintenance_tickets WHERE employee_id = ?
-            AND room_id IS ? AND issue_description = ? COLLATE NOCASE
+        active_tickets = cur.execute("""
+            SELECT ticket_id, issue_description FROM maintenance_tickets WHERE employee_id = ?
+            AND room_id = ?
             AND status IN ('open', 'in_progress')
-        """, (employee_id, room_id, issue_description.strip())).fetchone()
-        if existing:
-            return f"An active ticket already exists. Ticket ID: {existing['ticket_id']}"
+            ORDER BY ticket_id
+        """, (employee_id, room_id))
+        issue_key = _issue_key(issue_description, room_name)
+        for ticket in active_tickets:
+            if _issue_key(ticket["issue_description"], room_name) == issue_key:
+                return f"An active ticket already exists. Ticket ID: {ticket['ticket_id']}"
         cur.execute("""
             INSERT INTO maintenance_tickets
             (employee_id, customer_id, room_id, issue_description, status)

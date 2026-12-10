@@ -13,7 +13,8 @@ from context_manager import ContextManager, PromptTooLong
 from conversation_state import ConversationState
 from database.db import get_connection
 from room_request import (
-    FIELDS, SLOT_FIELDS, describe_slot, explicit_availability_slot, missing_details, room_choice, slot_followup,
+    FIELDS, SLOT_FIELDS, describe_slot, explicit_availability_slot, missing_details, room_choice,
+    room_mention_pattern, slot_followup,
 )
 from tools import ALL_TOOLS
 from tools.maintenance import TICKET_STATUSES
@@ -242,7 +243,7 @@ class ServiceMateAgent:
         with get_connection() as connection:
             matches = [
                 row["room_name"] for row in connection.execute("SELECT room_name FROM rooms")
-                if re.search(r"(?<!\w)" + re.escape(row["room_name"].casefold()) + r"(?!\w)", normalized)
+                if re.search(room_mention_pattern(row["room_name"]), normalized)
             ]
         return matches[0] if len(matches) == 1 else None
 
