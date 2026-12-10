@@ -1,55 +1,307 @@
-# ServiceMate · Group 108
+# ServiceMate: A Tool-Using Conversational Agent with Memory
+# Course: AIMLCZG521 (CONVERSATIONAL AI)
+# GROUP NUMBER : 108
+## 1. Project Overview
 
-Group 108 is allocated **V01**, the office facilities desk with a 3,000-token context budget (2,600 input and 400 reply tokens). Employees can check room availability, book and cancel rooms, and manage maintenance tickets. The demo uses synthetic accounts. Account selection is intended for classroom demonstrations.
+ServiceMate is an AI-powered service management assistant designed to simplify service-related operations through an intelligent conversational interface.
 
-## Setup and launch
+The system uses a Large Language Model (LLM) to understand user queries, maintain conversation context, and perform service-related tasks. It provides features such as availability checking, booking management, maintenance support, and memory management.
 
-Run from the repository root with Python 3.12. Use PowerShell.
+The project follows a modular Python architecture, making it easier to maintain, extend, and integrate different functionalities.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
+## 2. Project Objectives
+
+- Develop an intelligent AI-based service management assistant.
+- Enable natural language interaction between users and the system.
+- Manage bookings and availability efficiently.
+- Provide maintenance-related assistance.
+- Maintain short-term and long-term conversation memory.
+- Manage customer and service-related information using a database.
+- Evaluate system performance using predefined test cases and evaluation metrics.
+
+## 3. Key Features
+
+### 3.1 AI Conversational Assistant
+- Understands user queries using an LLM.
+- Generates relevant responses.
+- Maintains conversational context.
+
+### 3.2 Availability Management
+- Checks service and resource availability.
+- Supports availability-related operations.
+
+### 3.3 Booking Management
+- Handles booking-related operations.
+- Supports booking workflows.
+
+### 3.4 Maintenance Management
+- Provides maintenance-related functionality.
+- Supports maintenance operations.
+
+### 3.5 Memory Management
+- Maintains short-term conversation memory.
+- Supports long-term memory storage.
+- Helps preserve relevant information across interactions.
+
+### 3.6 Context Management
+- Maintains conversation context.
+- Tracks ongoing user interactions.
+- Helps manage pending actions.
+
+### 3.7 Database Management
+- Stores structured application data.
+- Uses database schemas and seed data.
+- Supports database operations through Python.
+
+### 3.8 Testing and Evaluation
+- Uses predefined test cases.
+- Executes automated tests.
+- Evaluates system performance using metrics.
+
+## 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Large Language Model (LLM) | AI-based response generation |
+| Google Gemini API | Generative AI integration |
+| SQLite | Database management |
+| JSON | Test cases and structured data |
+| SQL | Database schema and queries |
+| Git | Version control |
+| Google Colab / Python Environment/ Visual Studio | Development and execution |
+
+## 5. Project Folder Structure
+
+```text
+ServiceMate/
+│
+├── app.py
+├── agent.py
+├── context_manager.py
+├── conversation_state.py
+├── llm_handler.py
+├── prompt_manager.py
+│
+├── tools/
+│   ├── __init__.py
+│   ├── availability.py
+│   ├── booking.py
+│   ├── maintenance.py
+│   └── memory_tools.py
+│
+├── memory/
+│   ├── short_term.py
+│   └── long_term.py
+│
+├── database/
+│   ├── db.py
+│   ├── schema.sql
+│   └── seed_data.py
+│
+├── prompts/
+│   └── system_prompt.txt
+│
+├── logs/
+│   └── .gitkeep
+│
+├── tests/
+│   ├── test_cases.json
+│   └── run_tests.py
+│
+├── evaluation/
+│   └── metrics.py
+│
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-Set `GEMINI_API_KEY` in `.env` to a Gemini Developer API key. Confirm your project has access to the model configured in `GEMINI_MODEL`.
+## 6. Description of Project Modules
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+| File / Folder | Description |
+|---|---|
+| app.py | Main application entry point |
+| agent.py | Handles AI agent operations |
+| context_manager.py | Manages conversation context |
+| conversation_state.py | Maintains current conversation state |
+| llm_handler.py | Handles communication with the LLM |
+| prompt_manager.py | Manages prompts |
+| tools/ | Contains service-related tools |
+| availability.py | Availability-related operations |
+| booking.py | Booking-related operations |
+| maintenance.py | Maintenance-related operations |
+| memory_tools.py | Memory-related tools |
+| memory/ | Stores memory management modules |
+| short_term.py | Handles short-term memory |
+| long_term.py | Handles long-term memory |
+| database/ | Contains database-related files |
+| db.py | Database connection and operations |
+| schema.sql | Defines database structure |
+| seed_data.py | Inserts initial database data |
+| prompts/ | Stores system prompts |
+| system_prompt.txt | Contains the assistant's system instructions |
+| logs/ | Stores application logs |
+| tests/ | Contains test cases and test execution scripts |
+| evaluation/ | Contains evaluation metrics |
+| requirements.txt | Lists project dependencies |
+| .env.example | Example environment configuration |
+| .gitignore | Specifies files excluded from Git |
+
+## 7. System Architecture
+
+The ServiceMate system follows a modular AI-agent architecture.
+
+**Working Flow:**
+
+1. User submits a query through the application.
+2. The agent receives and processes the query.
+3. The context manager retrieves relevant conversation context.
+4. The prompt manager prepares the required instructions.
+5. The LLM handler communicates with the language model.
+6. The agent selects and invokes relevant tools when required.
+7. Tools interact with the database or memory modules.
+8. The system generates and returns a response to the user.
+
+```text
+          USER
+            |
+            v
+        app.py
+            |
+            v
+        agent.py
+            |
+     +------+------+
+     |             |
+     v             v
+Context Manager  Prompt Manager
+     |             |
+     +------+------+
+            |
+            v
+       LLM Handler
+            |
+            v
+       Service Tools
+            |
+     +------+------+------+
+     |      |      |      |
+ Availability Booking Maintenance Memory
+     |      |      |      |
+     +------+------+------+
+            |
+            v
+       Database / Memory
+            |
+            v
+       Final Response
 ```
 
-The first launch creates and seeds SQLite. To use a fresh dataset, set `SERVICEMATE_DB_PATH` before launching, for example `$env:SERVICEMATE_DB_PATH = "$PWD/demo.db"`. For the dated assignment fixtures, set `$env:SERVICEMATE_SESSION_DATE = "2026-12-09"` before launching. The normal app uses today's date. Use a distinct database path for each independent experiment and reuse the same path across restart tests.
+## 8. Installation and Setup
 
-## Request flow
+### Prerequisites
 
-`app.py` selects the synthetic account and displays the chat. `agent.py` interprets a structured Gemini response, validates tool arguments and uses observations to ask for corrections or choose another action. `context_manager.py` checks the full text prompt through Gemini's token-count API and removes older history and then optional memory as needed. The sidebar and JSONL logs record the context decisions. A request that cannot fit is rejected before generation.
+- Python 3.x
+- Required API access
+- Git
+- A suitable Python development environment
 
-SQLite stores bookings, tickets, memory and pending confirmations. Confirmed writes and consumption of pending actions share a transaction. The confirmation path uses the database result as its reply and can complete after a program restart. Room availability is rechecked inside the booking transaction. A saved room preference replaces the old one and forget requests clear the active UI transcript. Live customer messages, arguments, memories and generated replies are omitted from telemetry.
+### Step 1: Clone the Repository
 
-To try a multi-turn booking, send `I need a meeting room for 5 people`, then `tomorrow 10 AM`, then `12 PM`. The app keeps the details in a draft during the chat, checks which rooms fit the time and group size, and offers a specific room. Ask for another room to check the same slot, or send `NO` to decline the proposed room while keeping the slot. Send `cancel this request` to discard the whole draft. Send `YES` after reviewing the current proposal. You can correct a pending slot with a message such as `change end time to 1 PM` and confirm the revised proposal.
-
-Use `Show my bookings` and `Show my maintenance tickets` to see the selected account's records. Use `Check ticket 1` or `Show my open tickets` for status lookups. These reads work during an open draft. To change a record, use its ID, for example `Cancel booking 1` or `Mark ticket 1 as resolved`, then review and confirm. Each request operates on the selected demo account.
-
-## Verify memory across sessions
-
-The chat transcript and unfinished drafts belong to the current chat. Confirmed preferences and saved events belong to the selected account and persist in SQLite. Use the same account and database path for each launch in this check.
-
-| Session date | Messages and expected result |
-| --- | --- |
-| 2026-12-09 | Choose EMP001. Send `Remember that I prefer Meeting Room I`, then `YES`. |
-| 2026-12-10 | Relaunch Streamlit, choose EMP001, and ask `What do you remember about me?`. It should show Meeting Room I. Save Conference B with `Remember that I prefer Conference B` and `YES`. |
-| 2026-12-11 | Relaunch using the same database. Recall should show Conference B in place of Meeting Room I. Send `Forget my room preference` and `YES`. Click **Start new conversation** and recall again. The preference should be gone and the seeded past event should still appear on a fresh fixture. |
-
-Set `SERVICEMATE_SESSION_DATE` before each launch to run on these simulated dates. For an isolation check, switch to another demo account and verify it cannot see EMP001's preference.
-
-## Verification and evaluation
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m tests.run_tests list
-.\.venv\Scripts\python.exe -m evaluation.metrics
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 ```
 
-The agent and Streamlit regression tests script model responses and use disposable databases. To generate evidence of an actual restart, exit Streamlit between the three dated sessions and launch again against the same database. For a provider-backed check, launch Streamlit and run the fixed prompts in `tests/test_cases.json` with the specified synthetic account. Use the prompt style, model and temperature settings in `.env.example` to compare runs, changing one at a time. Set `SERVICEMATE_PROMPT_STYLE=few-shot` to add demonstrations. Use SERVICEMATE_HISTORY_LIMIT=4 to compare a shorter history window. Use SERVICEMATE_MAX_STEPS=1 for a single-decision baseline and 6 for the bounded ReAct loop. Keep the fixture, session dates, model and prompt style fixed for those comparisons. For the optimization experiment, compare the exact request “What do you remember about me?” with SERVICEMATE_MEMORY_ROUTE set to 0 and 1. The direct route performs the same account-scoped lookup and skips both provider calls. Capture dependency versions with `python -m pip freeze`. The script `python -m tests.run_tests` prints the cases and records human judgments from live replies. Use fresh databases for independent comparisons. Set SERVICEMATE_LOG_DIR to a fresh directory for each final experiment so it has its own JSONL evidence. Record model, settings, case IDs, verdicts and database end states. Count-token requests and generation requests have distinct telemetry operations.
+### Step 2: Navigate to the Project Directory
 
-The official assignment also requires provider-backed experiments and unedited logs, Prayogshala screenshots, a PDF with real team contributions, a demo video and a tagged source snapshot. Record those using the final build and the team's actual results.
+```bash
+cd ServiceMate
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file using `.env.example` as a reference.
+
+Add the required API credentials:
+
+```text
+GEMINI_API_KEY=your_api_key_here
+```
+
+Do not upload your actual API key or `.env` file to GitHub.
+
+### Step 5: Run the Application
+
+```bash
+python app.py
+```
+
+## 9. Testing
+
+The project includes a testing module to verify application functionality.
+
+Test-related files:
+
+- `tests/test_cases.json` – Contains predefined test cases.
+- `tests/run_tests.py` – Executes the test cases.
+- `evaluation/metrics.py` – Contains evaluation metrics.
+
+Run the test script using:
+
+```bash
+python tests/run_tests.py
+```
+
+## 10. Evaluation
+
+The project includes an evaluation module to assess the performance of the ServiceMate assistant.
+
+Evaluation focuses on:
+
+- Response quality.
+- Accuracy of responses.
+- Correct execution of service-related operations.
+- Conversation context handling.
+- Tool execution performance.
+
+## 11. Future Enhancements
+
+- Develop a web-based user interface.
+- Improve long-term memory retrieval.
+- Integrate additional service management tools.
+- Enhance AI response accuracy.
+- Implement authentication and role-based access.
+- Add advanced analytics and reporting.
+- Deploy the application to a cloud platform.
+
+## 12. Team Members
+
+| S. No. | Student Name | BITS ID |
+|:---:|---|---|
+| 1 | DHARINI R | 2025AA05497 |
+| 2 | GARIMELLA NIKHITHA | 2025AA05512 |
+| 3 | NEHA RAJ | 2025AA05672 |
+| 4 | YERRAMSETTI VENKATA DAVALI KRISHNA MEGHANA | 2025AA05745 |
+
+## 13. Conclusion
+
+ServiceMate demonstrates the integration of Artificial Intelligence, Large Language Models, memory management, database operations, and modular tool execution into a service management assistant.
+
+The project aims to improve user interaction, automate service-related tasks, and provide an extensible architecture for intelligent service management applications.
+
+---
+
+**Project Name:** ServiceMate  
+**Project Domain:** Artificial Intelligence and Generative AI  
+**Programming Language:** Python  
+**AI Integration:** Large Language Model (LLM)  
+**Database:** SQLite  
+**Development Environment:** Python / Google Colab
