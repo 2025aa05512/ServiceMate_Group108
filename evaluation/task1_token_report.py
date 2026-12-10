@@ -51,9 +51,9 @@ for path in files:
                     row["count_calls"] += 1
 
                 if event.get("operation") == "generate":
-                    row["input_tokens"] += event.get("input_tokens", 0)
-                    row["output_tokens"] += event.get("output_tokens", 0)
-                    row["thinking_tokens"] += event.get("thinking_tokens", 0)
+                    row["input_tokens"] += event.get("input_tokens") or 0
+                    row["output_tokens"] += event.get("output_tokens") or 0
+                    row["thinking_tokens"] += event.get("thinking_tokens") or 0
 
             elif event_type == "tool":
                 row["tool_calls"] += 1

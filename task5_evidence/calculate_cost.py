@@ -1,10 +1,16 @@
 
+import argparse
 import json
 import glob
+import os
 from collections import defaultdict
 
 # Standard paid-tier USD prices per million tokens.
 PRICES = {
+    "gemini-3.5-flash-lite": {
+        "input": 0.30,
+        "output": 2.50
+    },
     "gemini-3.1-flash-lite": {
         "input": 0.25,
         "output": 1.50
@@ -27,9 +33,20 @@ totals = defaultdict(lambda: {
     "latency_ms": []
 })
 
-log_files = glob.glob("logs/servicemate_*.jsonl")
+parser = argparse.ArgumentParser(description="Estimate monthly API costs from ServiceMate logs.")
+parser.add_argument("logs", metavar="LOG", nargs="*", help="JSONL files to measure")
+parser.add_argument(
+    "--skip-first-success", action="store_true",
+    help="Exclude the initial access check from each supplied log file",
+)
+args = parser.parse_args()
+log_dir = os.getenv("SERVICEMATE_LOG_DIR", "logs")
+log_files = args.logs or sorted(glob.glob(os.path.join(log_dir, "servicemate_*.jsonl")))
+if not log_files:
+    parser.error("No logs found. Pass a ServiceMate JSONL file as an argument.")
 
 for path in log_files:
+    skip_access_check = args.skip_first_success
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
             event = json.loads(line)
@@ -39,6 +56,9 @@ for path in log_files:
                 and event.get("operation") == "generate"
                 and event.get("status") == "ok"
             ):
+                if skip_access_check:
+                    skip_access_check = False
+                    continue
                 model = event.get("model")
 
                 if model not in PRICES:
@@ -46,10 +66,13 @@ for path in log_files:
 
                 t = totals[model]
                 t["calls"] += 1
-                t["input_tokens"] += event.get("input_tokens", 0)
-                t["candidate_output_tokens"] += event.get("output_tokens", 0)
-                t["thinking_tokens"] += event.get("thinking_tokens", 0)
+                t["input_tokens"] += event.get("input_tokens") or 0
+                t["candidate_output_tokens"] += event.get("output_tokens") or 0
+                t["thinking_tokens"] += event.get("thinking_tokens") or 0
                 t["latency_ms"].append(event.get("latency_ms", 0))
+
+if not totals:
+    parser.error("No successful generations for a model with configured pricing were found.")
 
 for model, data in totals.items():
     rates = PRICES[model]

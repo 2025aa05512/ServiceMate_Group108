@@ -1,0 +1,4 @@
+scenario,model,measured_requests,successful_generations,input_tokens,output_tokens,thinking_tokens,input_usd_per_million,output_usd_per_million,assumed_requests_per_month,estimated_monthly_usd
+Before: few-shot P01-P05,gemini-3.5-flash-lite,5,6,9090,167,0,0.3,2.5,3000,1.8867
+After: zero-shot P01-P05,gemini-3.5-flash-lite,5,6,7458,206,0,0.3,2.5,3000,1.65144
+Task 5 fallback M01-M10,gemini-3.1-flash-lite,10,10,1140,629,0,0.25,1.5,3000,0.36855
