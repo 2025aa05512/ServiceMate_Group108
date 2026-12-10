@@ -1,0 +1,73 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "normal_long_conversation": {
+    "status": "accepted",
+    "max_total_tokens": 3000,
+    "reserved_reply_tokens": 400,
+    "max_input_tokens": 2600,
+    "input_tokens": 2047,
+    "total_with_reserved_reply": 2447,
+    "initial_input_tokens": 2047,
+    "history_messages_before_window": 36,
+    "history_messages_after_window": 10,
+    "history_messages_kept": 10,
+    "memory_lines_before": 4,
+    "memory_lines_kept": 4,
+    "removed": [
+      {
+        "section": "history",
+        "reason": "history_window_limit",
+        "messages_removed": 26
+      }
+    ],
+    "generation_returned_text": true
+  },
+  "oversized_current_request": {
+    "status": "rejected",
+    "max_total_tokens": 3000,
+    "reserved_reply_tokens": 400,
+    "max_input_tokens": 2600,
+    "input_tokens": 15030,
+    "total_with_reserved_reply": 15430,
+    "initial_input_tokens": 15060,
+    "history_messages_before_window": 0,
+    "history_messages_after_window": 0,
+    "history_messages_kept": 0,
+    "memory_lines_before": 4,
+    "memory_lines_kept": 0,
+    "removed": [
+      {
+        "section": "memory",
+        "reason": "token_budget",
+        "lines_removed": 1,
+        "content_characters": 35,
+        "tokens_before": 15060,
+        "tokens_after": 15052
+      },
+      {
+        "section": "memory",
+        "reason": "token_budget",
+        "lines_removed": 1,
+        "content_characters": 47,
+        "tokens_before": 15052,
+        "tokens_after": 15043
+      },
+      {
+        "section": "memory",
+        "reason": "token_budget",
+        "lines_removed": 1,
+        "content_characters": 39,
+        "tokens_before": 15043,
+        "tokens_after": 15035
+      },
+      {
+        "section": "memory",
+        "reason": "token_budget",
+        "lines_removed": 1,
+        "content_characters": 24,
+        "tokens_before": 15035,
+        "tokens_after": 15030
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2026-12-10 18:48:37.904 Port 8501 is not available
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2026-12-10 18:51:21.813 Uvicorn server started on 127.0.0.1:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2026-12-10 18:51:36.804 Port 8501 is not available
+  Stopping...

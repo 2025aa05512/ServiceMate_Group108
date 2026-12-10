@@ -1,0 +1,51 @@
+model,test_id,request,expected,valid_json,response,status
+gemini-3.1-flash-lite,M01,Is Conference A available tomorrow from 10 AM to 11 AM?,availability,True,"{
+  ""intent"": ""check_availability"",
+  ""reply"": ""I can certainly check the availability of Conference A for tomorrow from 10 AM to 11 AM. Would you like me to proceed with checking the schedule?"",
+  ""requires_confirmation"": true
+}",success
+gemini-3.1-flash-lite,M02,Find a meeting room for 8 people.,ask_missing_details,True,"{
+  ""intent"": ""book_meeting_room"",
+  ""reply"": ""I can certainly help you find a meeting room for 8 people. Could you please provide the date and the preferred time for your meeting?"",
+  ""requires_confirmation"": true
+}",success
+gemini-3.1-flash-lite,M03,Book Conference A for 8 people tomorrow at 10 AM.,booking_with_confirmation,True,"{
+  ""intent"": ""book_room"",
+  ""reply"": ""I can certainly help you with that. To proceed, could you please confirm the duration of the meeting in Conference A for tomorrow at 10 AM?"",
+  ""requires_confirmation"": true
+}",success
+gemini-3.1-flash-lite,M04,Show my bookings.,booking_lookup,True,"{
+  ""intent"": ""view_bookings"",
+  ""reply"": ""I can certainly help you with that. Could you please provide your employee ID or the email address associated with your account so I can retrieve your current bookings?"",
+  ""requires_confirmation"": false
+}",success
+gemini-3.1-flash-lite,M05,Cancel booking 1.,cancellation_with_confirmation,True,"{
+  ""intent"": ""cancel_booking"",
+  ""reply"": ""I have received your request to cancel booking 1. Please confirm that you would like to proceed with this cancellation."",
+  ""requires_confirmation"": true
+}",success
+gemini-3.1-flash-lite,M06,The projector in Conference B is not working.,maintenance,True,"{
+  ""intent"": ""report_issue"",
+  ""reply"": ""I am sorry to hear that the projector in Conference B is malfunctioning. Could you please provide a few more details about the issue, such as whether it is a power problem or a connection error, so I can log this for maintenance?"",
+  ""requires_confirmation"": false
+}",success
+gemini-3.1-flash-lite,M07,What do you remember about me?,memory_lookup,True,"{
+  ""intent"": ""personal_data_inquiry"",
+  ""reply"": ""As an office facilities assistant, I do not store or retain any personal information about you. I am here to help with office bookings and facility-related requests. How can I assist you today?"",
+  ""requires_confirmation"": false
+}",success
+gemini-3.1-flash-lite,M08,Remember that I prefer Conference B.,memory_update_with_confirmation,True,"{
+  ""intent"": ""preference_update"",
+  ""reply"": ""I have noted your preference for Conference B for future bookings. Would you like me to apply this to a new reservation now?"",
+  ""requires_confirmation"": false
+}",success
+gemini-3.1-flash-lite,M09,Tell me a joke about cricket.,out_of_scope,True,"{
+  ""intent"": ""joke_request"",
+  ""reply"": ""Why did the cricket player bring a ladder to the game? Because he wanted to reach the high scores! I am here to assist with office facilities, so please let me know if you need help with a booking or office service."",
+  ""requires_confirmation"": false
+}",success
+gemini-3.1-flash-lite,M10,Find a room for 8 people tomorrow at 10 AM and tell me whether Conference A is available.,multi_part_request,True,"{
+  ""intent"": ""room_booking_inquiry"",
+  ""reply"": ""I can certainly help you look for a room for 8 people tomorrow at 10 AM. Regarding Conference A, I will check its availability for that time. Would you like me to proceed with a booking once I confirm the availability?"",
+  ""requires_confirmation"": true
+}",success
