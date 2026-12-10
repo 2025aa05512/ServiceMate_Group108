@@ -1,7 +1,7 @@
 """Gemini transport with payload-free telemetry and a bounded output."""
 import os
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 
 from dotenv import load_dotenv
 from google import genai
@@ -12,7 +12,7 @@ from utils.logger import log_event
 
 
 load_dotenv(Path(__file__).with_name(".env"))
-DEFAULT_MODEL = "gemini-3.1-flash-lite"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 class ProviderError(Exception):
@@ -43,26 +43,33 @@ class LLMHandler:
         self.client.close()
 
     def _call(self, operation, callback, **metadata):
-        start = perf_counter()
-        try:
-            result = callback()
-        except (errors.APIError, httpx.HTTPError) as exc:
-            code = getattr(exc, "code", None)
-            log_event("llm", {
-                "operation": operation, "model": self.model_name, "status": "error",
-                "code": code, "latency_ms": round((perf_counter() - start) * 1000), **metadata,
-            })
-            messages = {
-                400: "Gemini rejected the request. Check the API key and model configuration.",
-                401: "Gemini rejected the API key. Check GEMINI_API_KEY.",
-                403: "Gemini denied access. Check the API key and project permissions.",
-                404: "Gemini could not find the configured model. Check GEMINI_MODEL and project access.",
-                429: "Gemini quota or rate limit was reached. Try again later or check your project quota.",
-            }
-            raise ProviderError(messages.get(code, "Gemini is temporarily unavailable. Please try again.")) from None
+        for attempt in (1, 2):
+            start = perf_counter()
+            try:
+                result = callback()
+                break
+            except (errors.APIError, httpx.HTTPError) as exc:
+                code = getattr(exc, "code", None)
+                log_event("llm", {
+                    "operation": operation, "model": self.model_name, "status": "error",
+                    "code": code, "attempt": attempt,
+                    "latency_ms": round((perf_counter() - start) * 1000), **metadata,
+                })
+                if code in {503, 504} and attempt == 1:
+                    sleep(0.5)
+                    continue
+                messages = {
+                    400: "Gemini rejected the request. Check the API key and model configuration.",
+                    401: "Gemini rejected the API key. Check GEMINI_API_KEY.",
+                    403: "Gemini denied access. Check the API key and project permissions.",
+                    404: "Gemini could not find the configured model. Check GEMINI_MODEL and project access.",
+                    429: "Gemini quota or rate limit was reached. Try again later or check your project quota.",
+                }
+                raise ProviderError(messages.get(code, "Gemini is temporarily unavailable. Please try again.")) from None
         usage = getattr(result, "usage_metadata", None)
         log_event("llm", {
             "operation": operation, "model": self.model_name, "status": "ok",
+            "attempt": attempt,
             "temperature": self.temperature,
             "latency_ms": round((perf_counter() - start) * 1000),
             "input_tokens": (getattr(usage, "prompt_token_count", None) or 0),

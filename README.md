@@ -203,7 +203,7 @@ Context Manager  Prompt Manager
 
 ### Prerequisites
 
-- Python 3.x
+- Python 3.11 or 3.12
 - Required API access
 - Git
 - A suitable Python development environment
@@ -220,29 +220,32 @@ git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd ServiceMate
 ```
 
-### Step 3: Install Dependencies
+### Step 3: Install Dependencies on Windows
 
-```bash
-pip install -r requirements.txt
+```powershell
+if (!(Test-Path .venv\Scripts\python.exe)) { python -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ### Step 4: Configure Environment Variables
 
-Create a `.env` file using `.env.example` as a reference.
+Create the local configuration file if it does not already exist.
 
-Add the required API credentials:
-
-```text
-GEMINI_API_KEY=your_api_key_here
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
+
+Open `.env` and replace the `GEMINI_API_KEY` placeholder with a Gemini API key.
 
 Do not upload your actual API key or `.env` file to GitHub.
 
 ### Step 5: Run the Application
 
-```bash
-python app.py
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+
+Streamlit initializes the local SQLite database on first launch. To run an isolated evaluation, set `SERVICEMATE_DB_PATH` to a fresh SQLite path and `SERVICEMATE_LOG_DIR` to a dedicated directory before starting Streamlit. Preserve the original JSONL from that run.
 
 ## 9. Testing
 
@@ -251,13 +254,14 @@ The project includes a testing module to verify application functionality.
 Test-related files:
 
 - `tests/test_cases.json` – Contains predefined test cases.
-- `tests/run_tests.py` – Executes the test cases.
+- `tests/run_tests.py` – Lists the evaluation cases and records manually scored runs.
 - `evaluation/metrics.py` – Contains evaluation metrics.
 
-Run the test script using:
+Run the automated regression suite and list the fixed evaluation cases.
 
-```bash
-python tests/run_tests.py
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m tests.run_tests list
 ```
 
 ## 10. Evaluation

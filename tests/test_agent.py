@@ -22,7 +22,7 @@ class ScriptedModel:
         return len(prompt.split())
 
     def generate(self, prompt, *, cut_log):
-        assert self.count_tokens(prompt) + cut_log["reserved_reply"] <= 3000
+        assert self.count_tokens(prompt) + cut_log["reserved_reply_tokens"] <= 3000
         self.prompts.append(prompt)
         action = next(self.actions)
         return action if isinstance(action, str) else json.dumps(action)

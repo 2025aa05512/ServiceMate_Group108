@@ -102,17 +102,10 @@ class ServiceMateAgent:
                  room_draft=None, maintenance_draft=None):
         self.client = llm_client
         self.system_prompt = system_prompt
-        self.prompt_style = (
-        prompt_style or
-        os.getenv("SERVICEMATE_PROMPT_STYLE", "zero-shot")
-        )
-
+        self.prompt_style = prompt_style or os.getenv("SERVICEMATE_PROMPT_STYLE", "zero-shot")
         self.prompt_version = os.path.basename(
-        os.getenv(
-            "SERVICEMATE_PROMPT_FILE",
-            "prompts/system_prompt.txt"
+            os.getenv("SERVICEMATE_PROMPT_FILE", "prompts/system_prompt.txt")
         )
-    )
         if self.prompt_style == "few-shot":
             self.system_prompt += STYLE_EXAMPLE
         self.state = ConversationState(
@@ -139,19 +132,9 @@ class ServiceMateAgent:
                 arguments["employee_id"] = identity["current_employee_id"]
             if "customer_id" in params:
                 arguments["customer_id"] = identity["current_customer_id"]
-            return tool(**arguments)
-            log_event("lifecycle", {
-            "stage": "act",
-            "tool": name,
-            "status": "success"
-        })
-
-            log_event("lifecycle", {
-            "stage": "observe",
-            "tool": name,
-            "status": "result_received"
-        })
-
+            log_event("lifecycle", {"stage": "act", "tool": name, "status": "started"})
+            result = tool(**arguments)
+            log_event("lifecycle", {"stage": "observe", "tool": name, "status": "result_received"})
             return result
         except Exception:
             status = "error"
@@ -463,32 +446,15 @@ class ServiceMateAgent:
         self.context_cuts = []
         self.clear_history = False
         with log_turn():
-            log_event("lifecycle", {
-        "stage": "understand",
-        "status": "started"
-    })
-
-    try:
-        answer = self._run(
-            user_message.strip(),
-            history,
-            confirmation_id
-        )
-
-        log_event("lifecycle", {
-            "stage": "respond",
-            "status": "completed"
-        })
-
-        return answer
-
-    except sqlite3.Error:
-        log_event("error", {"stage": "database"})
-        log_event("lifecycle", {
-            "stage": "respond",
-            "status": "database_error"
-        })
-        return "The database operation could not complete. Please try again."
+            log_event("lifecycle", {"stage": "understand", "status": "started"})
+            try:
+                answer = self._run(user_message.strip(), history, confirmation_id)
+            except sqlite3.Error:
+                log_event("error", {"stage": "database"})
+                log_event("lifecycle", {"stage": "respond", "status": "database_error"})
+                return "The database operation could not complete. Please try again."
+            log_event("lifecycle", {"stage": "respond", "status": "completed"})
+            return answer
 
     def _run(self, user_message, history, confirmation_id):
         if not user_message:
@@ -592,47 +558,31 @@ class ServiceMateAgent:
                 return "This request exceeds the context limit. Please send a shorter request."
             self.context_cuts.append(cuts)
             log_event("prompt_experiment", {
-            "prompt_version": self.prompt_version,
-            "prompt_style": self.prompt_style,
-            "model": self.client.model_name,
-            "temperature": self.client.temperature,
-            "test_configuration": "Task2"
-        })
+                "prompt_version": self.prompt_version,
+                "prompt_style": self.prompt_style,
+                "model": getattr(self.client, "model_name", None),
+                "temperature": getattr(self.client, "temperature", None),
+                "test_configuration": "Task2",
+            })
             raw = self.client.generate(prompt, cut_log=cuts)
             try:
                 action = self._parse(raw)
                 log_event("lifecycle", {
-                "stage": "plan",
-                "action_type": (
-                    "reply" if "reply" in action
-                    else "room_request" if "room_request" in action
-                    else action["tool"]
-                ),
-                "status": "validated"
-            })
+                    "stage": "plan",
+                    "action_type": next(iter(action)) if "tool" not in action else action["tool"],
+                    "status": "validated",
+                })
             except (ValueError, TypeError, KeyError):
                 log_event("validation", {
-                "status": "invalid",
-                "reason": "JSON or schema validation failed"
-            })
-
-            observation = """
-            Your previous response was rejected by the application.
-
-            Correct the response using these rules:
-            1. Return exactly one valid JSON object.
-            2. Use one supported structure:
-            reply, room_request, or tool with args.
-            3. Use only registered tool names.
-            4. Use the correct argument names and data types.
-            5. Do not invent missing information.
-            6. Do not include employee identity fields.
-            7. Do not add explanations outside JSON.
-
-            Return the corrected JSON object only.
-            """
-
-            continue
+                    "status": "invalid",
+                    "reason": "JSON or schema validation failed",
+                })
+                observation = (
+                    "The previous response failed validation. Return one valid JSON object using "
+                    "reply, room_request, or a registered tool with correctly typed args. "
+                    "Do not invent missing information or include employee identity fields."
+                )
+                continue
             if "reply" in action:
                 return action["reply"]
             if "room_request" in action:
@@ -670,19 +620,15 @@ class ServiceMateAgent:
                     )
                     continue
 
-            if name == "list_my_bookings":
-                return self._format_bookings(result)
-
-            last_outcome = result
-
-            if self.max_steps == 1 or (
-                name == "get_employee_memory"
-                and "forget" not in user_message.casefold()
-            ):
-                return result
-
-            observation = f"Tool result ({name}): {result}"
-            continue
+                if name == "list_my_bookings":
+                    return self._format_bookings(result)
+                last_outcome = result
+                if self.max_steps == 1 or (
+                    name == "get_employee_memory" and "forget" not in user_message.casefold()
+                ):
+                    return result
+                observation = f"Tool result ({name}): {result}"
+                continue
             if name == "book_room":
                 if args["booking_date"] < self.state.session_date:
                     observation = "Bookings cannot be made for past dates. Ask for a current or future date."

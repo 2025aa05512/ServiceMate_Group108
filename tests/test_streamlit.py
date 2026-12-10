@@ -154,6 +154,19 @@ class StreamlitTests(unittest.TestCase):
         self.assertIn("quota", reply)
         self.assertNotIn("private provider details", reply)
 
+    def test_gemini_retries_a_transient_count_failure(self):
+        from llm_handler import LLMHandler
+
+        with patch("llm_handler.genai.Client") as transport, patch("llm_handler.sleep"):
+            count = transport.return_value.models.count_tokens
+            count.side_effect = [
+                errors.ServerError(503, {"error": {"message": "temporarily unavailable"}}),
+                SimpleNamespace(total_tokens=12),
+            ]
+            with LLMHandler() as handler:
+                self.assertEqual(handler.count_tokens("synthetic prompt"), 12)
+            self.assertEqual(count.call_count, 2)
+
     def test_switch_room_without_reentering_the_slot(self):
         with patch("llm_handler.genai.Client") as transport:
             models = transport.return_value.models
