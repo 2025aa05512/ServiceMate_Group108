@@ -99,7 +99,7 @@ Return exactly one JSON object. Do not copy example values unless they are suppl
 class ServiceMateAgent:
     def __init__(self, llm_client, system_prompt, employee_id, customer_id, *,
                  session_date=None, history_limit=10, max_steps=6, prompt_style=None,
-                 room_draft=None, maintenance_draft=None):
+                 room_draft=None, maintenance_draft=None, availability_offer=None):
         self.client = llm_client
         self.system_prompt = system_prompt
         self.prompt_style = prompt_style or os.getenv("SERVICEMATE_PROMPT_STYLE", "zero-shot")
@@ -116,6 +116,7 @@ class ServiceMateAgent:
         self.max_steps = max_steps
         self.room_draft = room_draft if room_draft is not None else {}
         self.maintenance_draft = maintenance_draft if maintenance_draft is not None else {}
+        self.availability_offer = availability_offer if availability_offer is not None else {}
         self.tool_map = {tool.__name__: tool for tool in ALL_TOOLS}
         self.context_cuts = []
         self.clear_history = False
@@ -295,12 +296,26 @@ class ServiceMateAgent:
         self.room_draft.update({key: value for key, value in details.items() if key != "room_name"})
         return "Room proposal discarded. I’ve kept your date, time, and group size. Which room would you like instead?"
 
-    def _check_confirmation(self, message, confirmation_id):
+    def _offer_available_slot(self, slot):
+        summary = f"{slot['room_name']} is available on {describe_slot(slot)}."
+        if slot["booking_date"] < self.state.session_date:
+            return summary
+        self.availability_offer.update(slot)
+        return summary + " Would you like me to prepare a booking for that slot?"
+
+    def _check_confirmation(self, message, confirmation_id, offered_slot):
         answer = message.rstrip("?.!").strip().upper()
         with get_connection(write=True) as connection:
             pending = self._pending(connection)
             self.state.pending_action = pending
             if pending is None:
+                if offered_slot:
+                    if answer == "YES":
+                        self.room_draft.clear()
+                        self.room_draft.update(offered_slot)
+                        return self._prepare_room_request()
+                    if answer == "NO":
+                        return "Okay, I’ll leave that slot unbooked."
                 if self.maintenance_draft and answer in {"YES", "NO"}:
                     return None
                 if self.room_draft and answer in {"YES", "NO"}:
@@ -457,6 +472,8 @@ class ServiceMateAgent:
             return answer
 
     def _run(self, user_message, history, confirmation_id):
+        offered_slot = dict(self.availability_offer)
+        self.availability_offer.clear()
         if not user_message:
             return "How can I help with office facilities?"
         with get_connection() as connection:
@@ -484,7 +501,7 @@ class ServiceMateAgent:
         if os.getenv("SERVICEMATE_MEMORY_ROUTE", "1") == "1" and normalized == "what do you remember about me":
             log_event("route", {"route": "memory_read"})
             return self._call("get_employee_memory", {})
-        confirmation = self._check_confirmation(user_message, confirmation_id)
+        confirmation = self._check_confirmation(user_message, confirmation_id, offered_slot)
         if confirmation is not None:
             return confirmation
 
@@ -542,6 +559,7 @@ class ServiceMateAgent:
         memory = self._call("get_employee_memory", {})
         observation = ""
         last_outcome = ""
+        checked_slot = None
         seen = set()
         for _ in range(self.max_steps):
             try:
@@ -584,6 +602,8 @@ class ServiceMateAgent:
                 )
                 continue
             if "reply" in action:
+                if checked_slot:
+                    return self._offer_available_slot(checked_slot)
                 return action["reply"]
             if "room_request" in action:
                 self.room_draft.update(action["room_request"])
@@ -601,8 +621,11 @@ class ServiceMateAgent:
                 return self._stage_action({"tool": name, "args": {**args, "room_name": room}})
             fingerprint = json.dumps(action, sort_keys=True)
             if fingerprint in seen:
+                if checked_slot:
+                    return self._offer_available_slot(checked_slot)
                 return last_outcome or "Please tell me which room or action you’d like to use."
             seen.add(fingerprint)
+            checked_slot = None
             if name in READ_TOOLS:
                 try:
                     result = self._call(name, args)
@@ -623,6 +646,10 @@ class ServiceMateAgent:
                 if name == "list_my_bookings":
                     return self._format_bookings(result)
                 last_outcome = result
+                if name == "check_room_availability" and result == "Room is available!":
+                    checked_slot = args
+                    if self.max_steps == 1:
+                        return self._offer_available_slot(checked_slot)
                 if self.max_steps == 1 or (
                     name == "get_employee_memory" and "forget" not in user_message.casefold()
                 ):
@@ -654,6 +681,8 @@ class ServiceMateAgent:
                     last_outcome = f"{args['room_name']}: {availability} Would another room or time work?"
                     continue
             return self._stage_action(action)
+        if checked_slot:
+            return self._offer_available_slot(checked_slot)
         log_event("error", {"stage": "step_limit"})
         return last_outcome or (
             missing_details(self.room_draft) if self.room_draft

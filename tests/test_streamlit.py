@@ -46,11 +46,48 @@ class StreamlitTests(unittest.TestCase):
             self.assertIn("Reply YES", app.chat_message[-1].markdown[0].value)
             app.chat_input[0].set_value("YES").run()
             self.assertFalse(app.exception)
-            self.assertIn("booked successfully", app.chat_message[-1].markdown[0].value)
+            reply = app.chat_message[-1].markdown[0].value
+            self.assertIn("Conference A has been booked successfully", reply)
+            self.assertIn("December 15, 15:00–16:00", reply)
+            self.assertRegex(reply, r"Your booking ID is \d+\.")
             models.generate_content.assert_called_once()
             request = models.generate_content.call_args.kwargs
             self.assertEqual(request["config"].max_output_tokens, 400)
             self.assertEqual(request["contents"], models.count_tokens.call_args.kwargs["contents"])
+
+    def test_accepting_an_availability_offer_stages_a_booking_before_confirmation(self):
+        def booking_count():
+            with db.get_connection() as connection:
+                return connection.execute("""
+                    SELECT count(*) FROM bookings JOIN rooms USING (room_id)
+                    WHERE employee_id = 1 AND room_name = 'Conference A'
+                      AND booking_date = '2026-12-10' AND start_time = '15:00' AND end_time = '16:00'
+                """).fetchone()[0]
+
+        with patch("llm_handler.genai.Client") as transport:
+            models = transport.return_value.models
+            models.count_tokens.return_value = SimpleNamespace(total_tokens=700)
+            models.generate_content.side_effect = [
+                SimpleNamespace(usage_metadata=None, text=json.dumps({
+                    "tool": "check_room_availability",
+                    "args": {"room_name": "Conference A", "booking_date": "2026-12-10",
+                             "start_time": "15:00", "end_time": "16:00"},
+                })),
+                SimpleNamespace(usage_metadata=None,
+                                text=json.dumps({"reply": "Would you like me to book it?"})),
+            ]
+            app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+            for message, expected, count in [
+                ("Is Conference A available on 2026-12-10 from 15:00 to 16:00?",
+                 "prepare a booking for that slot", 0),
+                ("yes", "Reply YES", 0),
+                ("yes", "booked successfully", 1),
+            ]:
+                app.chat_input[0].set_value(message).run()
+                self.assertFalse(app.exception)
+                self.assertIn(expected, app.chat_message[-1].markdown[0].value)
+                self.assertEqual(booking_count(), count)
+            self.assertEqual(models.generate_content.call_count, 2)
 
     def test_missing_key_displays_setup_message(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "your_gemini_api_key_here"}):

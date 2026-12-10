@@ -1,4 +1,5 @@
 from database.db import get_connection
+from room_request import describe_slot
 from tools.availability import check_room_availability
 
 def list_my_bookings(employee_id: int, booking_id: int = 0) -> list[dict]:
@@ -28,7 +29,7 @@ def book_room(employee_id: int, room_name: str, booking_date: str, start_time: s
         if availability != "Room is available!":
             return availability
 
-        cur.execute("SELECT room_id FROM rooms WHERE room_name = ? COLLATE NOCASE", (room_name,))
+        cur.execute("SELECT room_id, room_name FROM rooms WHERE room_name = ? COLLATE NOCASE", (room_name,))
         room = cur.fetchone()
         room_id = room["room_id"]
 
@@ -45,7 +46,11 @@ def book_room(employee_id: int, room_name: str, booking_date: str, start_time: s
             INSERT INTO bookings (employee_id, room_id, booking_date, start_time, end_time, status)
             VALUES (?, ?, ?, ?, ?, 'confirmed')
         """, (employee_id, room_id, booking_date, start_time, end_time))
-        return f"Room booked successfully! Booking ID: {cur.lastrowid}"
+        slot = describe_slot({"booking_date": booking_date, "start_time": start_time, "end_time": end_time})
+        return (
+            f"{room['room_name']} has been booked successfully for {slot}. "
+            f"Your booking ID is {cur.lastrowid}."
+        )
 
 def cancel_booking(booking_id: int, employee_id: int) -> str:
     """Cancel a booking. Only the owner can cancel."""

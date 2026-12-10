@@ -37,11 +37,14 @@ if st.session_state.get("customer") != customer or clear:
     st.session_state.confirmation_id = ""
     st.session_state.room_draft = {}
     st.session_state.maintenance_draft = {}
+    st.session_state.availability_offer = {}
 
 if "room_draft" not in st.session_state:
     st.session_state.room_draft = {}
 if "maintenance_draft" not in st.session_state:
     st.session_state.maintenance_draft = {}
+if "availability_offer" not in st.session_state:
+    st.session_state.availability_offer = {}
 
 def display(role, message):
     with st.chat_message(role):
@@ -70,7 +73,8 @@ agent = ServiceMateAgent(None, PromptManager().prompt, accounts[customer], custo
                          history_limit=int(os.getenv("SERVICEMATE_HISTORY_LIMIT", "10")),
                          max_steps=int(os.getenv("SERVICEMATE_MAX_STEPS", "6")),
                          room_draft=st.session_state.room_draft,
-                         maintenance_draft=st.session_state.maintenance_draft)
+                         maintenance_draft=st.session_state.maintenance_draft,
+                         availability_offer=st.session_state.availability_offer)
 if clear:
     agent.discard_pending()
 shown_confirmation_id = st.session_state.get("confirmation_id", "")
@@ -96,6 +100,7 @@ if user_message := st.chat_input("Ask about rooms, bookings or maintenance"):
             st.session_state.messages = []
             st.session_state.room_draft = {}
             st.session_state.maintenance_draft = {}
+            st.session_state.availability_offer = {}
             st.session_state.messages.append({"role": "assistant", "content": answer})
             st.rerun()
     st.session_state.messages.extend([
