@@ -31,8 +31,9 @@ class ContextManager:
 
     @staticmethod
     def _render(instructions, current, observation, memory_lines, history_items):
-        sections = [instructions, current, observation, "\n".join(memory_lines)]
+        sections = [instructions, "\n".join(memory_lines)]
         sections.extend(f"{msg['role']}: {msg['content']}" for msg in history_items)
+        sections.extend([observation, current])
         return "\n\n".join(value for value in sections if value)
 
     def build_prompt(self, count, instructions, current, history, memory="", observation=""):

@@ -78,7 +78,7 @@ class StreamlitTests(unittest.TestCase):
             ]
             app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
             for message, expected, count in [
-                ("Is Conference A available on 2026-12-10 from 15:00 to 16:00?",
+                ("Could you tell me if Conference A is free on 2026-12-10 from 15:00 to 16:00?",
                  "prepare a booking for that slot", 0),
                 ("yes", "Reply YES", 0),
                 ("yes", "booked successfully", 1),
@@ -88,6 +88,23 @@ class StreamlitTests(unittest.TestCase):
                 self.assertIn(expected, app.chat_message[-1].markdown[0].value)
                 self.assertEqual(booking_count(), count)
             self.assertEqual(models.generate_content.call_count, 2)
+
+    def test_availability_uses_the_new_slot_in_the_same_chat(self):
+        with patch("llm_handler.genai.Client") as transport:
+            app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+            for message, expected in [
+                ("Is Conference A available on 2026-12-10 from 15:00 to 16:00?", "15:00–16:00"),
+                ("Check Conference A on 2026-12-10 from 10:00 to 11:00", "is unavailable"),
+                ("yes", "no pending request"),
+            ]:
+                app.chat_input[0].set_value(message).run()
+                self.assertFalse(app.exception)
+                reply = app.chat_message[-1].markdown[0].value
+                self.assertIn(expected, reply)
+                if expected == "is unavailable":
+                    self.assertIn("10:00–11:00", reply)
+                    self.assertNotIn("15:00–16:00", reply)
+            transport.return_value.models.generate_content.assert_not_called()
 
     def test_missing_key_displays_setup_message(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "your_gemini_api_key_here"}):

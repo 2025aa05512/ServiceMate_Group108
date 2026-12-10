@@ -247,6 +247,26 @@ Do not upload your actual API key or `.env` file to GitHub.
 
 Streamlit initializes the local SQLite database on first launch. To run an isolated evaluation, set `SERVICEMATE_DB_PATH` to a fresh SQLite path and `SERVICEMATE_LOG_DIR` to a dedicated directory before starting Streamlit. Preserve the original JSONL from that run.
 
+### Separate databases for rehearsal and Prayogshala
+
+Use your rehearsal database locally. The Prayogshala baseline is a fresh SQLite fixture with the synthetic accounts, rooms, bookings, tickets and memory records needed by the evaluation. It preserves booking and ticket IDs 1–3 and starts with no pending actions. The seed routine leaves previously initialized databases in place.
+
+To recreate a baseline from a clean clone, set `SERVICEMATE_DB_PATH` to a new file in the notebook before running the seed module.
+
+```python
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+baseline = Path("database/prayogshala-baseline.db").resolve()
+if not baseline.exists():
+    env = {**os.environ, "SERVICEMATE_DB_PATH": str(baseline)}
+    subprocess.run([sys.executable, "-m", "database.seed_data"], env=env, check=True)
+```
+
+Upload the prepared baseline or generate it using the cell above. Run Streamlit against a **copy** of that baseline. Give each independent case group a new copy, and keep the same working copy across the memory and pending-action restart sequences. Set `SERVICEMATE_SESSION_DATE=2026-12-09` for the initial fixture date. Change it only where the test plan calls for a dated restart.
+
 ## 9. Testing
 
 The project includes a testing module to verify application functionality.

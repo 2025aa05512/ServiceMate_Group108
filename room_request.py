@@ -21,6 +21,11 @@ ROOM_CHOICE = re.compile(
     r"book|use|switch to|change (?:the room )?to|make it|what about|how about)\s+",
     re.IGNORECASE,
 )
+AVAILABILITY_QUESTION = re.compile(
+    r"(?:is (?P<question>.+?) available|check (?:availability (?:for|of) )?(?P<command>.+?)) "
+    r"(?P<slot>(?:on )?(?:today|tomorrow|\d{4}-\d{2}-\d{2})\b.*)",
+    re.IGNORECASE,
+)
 
 
 def room_choice(message, room_names):
@@ -73,6 +78,17 @@ def slot_followup(message, draft, session_date):
         except ValueError:
             return {}
     return values
+
+
+def explicit_availability_slot(message, session_date):
+    """Extract a complete, standalone availability check from the current turn."""
+    match = AVAILABILITY_QUESTION.fullmatch(" ".join(message.strip().rstrip("?.!").split()))
+    if not match:
+        return None
+    slot = slot_followup(match["slot"], {}, session_date)
+    if slot and all(field in slot for field in SLOT_FIELDS):
+        return {"room_name": match["question"] or match["command"], **slot}
+    return None
 
 
 def missing_details(draft):

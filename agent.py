@@ -12,7 +12,9 @@ from uuid import uuid4
 from context_manager import ContextManager, PromptTooLong
 from conversation_state import ConversationState
 from database.db import get_connection
-from room_request import FIELDS, SLOT_FIELDS, describe_slot, missing_details, room_choice, slot_followup
+from room_request import (
+    FIELDS, SLOT_FIELDS, describe_slot, explicit_availability_slot, missing_details, room_choice, slot_followup,
+)
 from tools import ALL_TOOLS
 from tools.maintenance import TICKET_STATUSES
 from utils.logger import log_event, log_turn
@@ -483,6 +485,15 @@ class ServiceMateAgent:
             ).fetchone():
                 return "Select a valid employee account."
         normalized = " ".join(user_message.casefold().rstrip("?.!").split())
+        slot = explicit_availability_slot(user_message, self.state.session_date)
+        if slot and (room := self._chosen_room(slot["room_name"])):
+            slot["room_name"] = room
+            result = self._call("check_room_availability", slot)
+            if result == "Room is available!":
+                return self._offer_available_slot(slot)
+            if result == "Room is NOT available.":
+                return f"{slot['room_name']} is unavailable on {describe_slot(slot)}."
+            return result
         if TICKET_LOOKUP.fullmatch(normalized):
             args = {}
             if match := TICKET_ID.search(normalized):

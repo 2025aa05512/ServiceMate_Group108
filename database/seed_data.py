@@ -8,36 +8,30 @@ def seed():
         conn.execute("INSERT INTO demo_seed(id) VALUES (1)")
         if conn.execute("SELECT 1 FROM employees LIMIT 1").fetchone():
             return
-        # Employees
+        # Preserve IDs referenced by the booking and ticket fixtures.
         conn.executemany("""
-            INSERT OR IGNORE INTO employees (name, email, customer_id)
-            VALUES (?, ?, ?)
+            INSERT INTO employees (employee_id, name, email, customer_id)
+            VALUES (?, ?, ?, ?)
         """, [
-            ("Demo Employee 001", "emp001@example.test", "EMP001"),
-            ("Demo Employee 002", "emp002@example.test", "EMP002"),
-            ("Demo Employee 003", "emp003@example.test", "EMP003"),
-            ("Demo Employee 004", "emp004@example.test", "EMP004"),
-            ("Demo Employee 005", "emp005@example.test", "EMP005"),
-            ("Demo Employee 006", "emp006@example.test", "EMP006"),
-            ("Demo Employee 007", "emp007@example.test", "EMP007"),
+            (1, "Demo Employee 001", "emp001@example.test", "EMP001"),
+            (2, "Demo Employee 002", "emp002@example.test", "EMP002"),
+            (3, "Demo Employee 003", "emp003@example.test", "EMP003"),
+            (7, "Demo Employee 007", "emp007@example.test", "EMP007"),  # Empty-account regression.
         ])
 
-        # Rooms
+        # Seed the case fixtures and keep rooms used in regression and live checks.
         rooms = [
-            ("Conference A", 10, "First Floor"),
-            ("Conference B", 15, "Second Floor"),
-            ("Meeting Room C", 6, "Third Floor"),
-            ("Meeting Room D", 8, "First Floor"),
-            ("Conference E", 20, "Second Floor"),
-            ("Meeting Room F", 5, "Third Floor"),
-            ("Training Room G", 30, "Fourth Floor"),
-            ("Conference H", 12, "First Floor"),
-            ("Meeting Room I", 4, "Second Floor"),
-            ("Conference J", 25, "Third Floor"),
+            (1, "Conference A", 10, "First Floor"),
+            (2, "Conference B", 15, "Second Floor"),
+            (3, "Meeting Room C", 6, "Third Floor"),
+            (6, "Meeting Room F", 5, "Third Floor"),
+            (7, "Training Room G", 30, "Fourth Floor"),
+            (9, "Meeting Room I", 4, "Second Floor"),
+            (10, "Conference J", 25, "Third Floor"),
         ]
         conn.executemany("""
-            INSERT OR IGNORE INTO rooms (room_name, capacity, location)
-            VALUES (?, ?, ?)
+            INSERT INTO rooms (room_id, room_name, capacity, location)
+            VALUES (?, ?, ?, ?)
         """, rooms)
 
         # Sample bookings
@@ -71,7 +65,6 @@ def seed():
             ("EMP001", "preference", "Prefers Conference A"),
             ("EMP001", "past_event", "Previously reported AC issue"),
             ("EMP002", "preference", "Prefers Conference B"),
-            ("EMP003", "preference", "Prefers Meeting Room C"),
         ])
 
     print("Seed data inserted successfully")
