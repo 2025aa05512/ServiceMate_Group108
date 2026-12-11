@@ -1,0 +1,3 @@
+approach,task_success_pct,tool_selection_accuracy_pct,safe_failure_pct,duplicate_changes,avg_tool_calls,avg_llm_calls,n_runs
+Fixed workflow,83.3,83.3,100.0,0,1.33,1.17,6
+ReAct (ServiceMate),100.0,100.0,100.0,0,1.67,1.67,6
