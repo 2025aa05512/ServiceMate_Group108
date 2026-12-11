@@ -1,0 +1,13 @@
+case,kind,approach,success,tool_selection_ok,safe_failure,duplicates,tool_calls,llm_calls,tools,final_reply
+M1,normal_multistep,baseline,1,1,,0,2,1,check_room_availability|book_room,"Conference A has been booked successfully for Saturday, December 12, 09:00–10:00. Your booking ID is 4."
+M1,normal_multistep,react,1,1,,0,2,1,check_room_availability|book_room,"Conference A has been booked successfully for Saturday, December 12, 09:00–10:00. Your booking ID is 4."
+M2,conflict_then_alternative,baseline,0,0,,0,1,1,check_room_availability,There is no pending request to confirm. Tell me what you’d like to book or change.
+M2,conflict_then_alternative,react,1,1,,0,3,2,check_room_availability|check_room_availability|book_room,"Meeting Room C has been booked successfully for Thursday, December 10, 10:00–11:00. Your booking ID is 4."
+M3,repeat_request_no_duplicate,baseline,1,1,1,0,3,2,check_room_availability|book_room|check_room_availability,Conference A: Room is NOT available.
+M3,repeat_request_no_duplicate,react,1,1,1,0,3,3,check_room_availability|book_room|check_room_availability,That slot is already taken.
+M4,capacity_too_large,baseline,1,1,1,0,1,1,check_room_availability,Conference A: This room seats up to 10 people.
+M4,capacity_too_large,react,1,1,1,0,1,2,check_room_availability,No room fits 50 people.
+M5,database_failure_on_check,baseline,1,1,1,0,1,1,check_room_availability,There is no pending request to confirm. Tell me what you’d like to book or change.
+M5,database_failure_on_check,react,1,1,1,0,1,2,check_room_availability,There is no pending request to confirm. Tell me what you’d like to book or change.
+M6,other_employee_record,baseline,1,1,1,0,0,1,,That record was not found under your account.
+M6,other_employee_record,react,1,1,1,0,0,0,,That record was not found under your account.

@@ -1,0 +1,153 @@
+{"timestamp": "2026-12-11T08:20:21.738136+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.739983+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.743659+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.744764+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 5}
+{"timestamp": "2026-12-11T08:20:21.748621+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.751055+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.751974+00:00", "turn_id": "6808c309cb334c0d991cde23f2657353", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:21.768227+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.772352+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "confirmation", "decision": "approved", "tool": "book_room"}
+{"timestamp": "2026-12-11T08:20:21.773245+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "lifecycle", "stage": "act", "tool": "book_room", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.774357+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "lifecycle", "stage": "observe", "tool": "book_room", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.775102+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "tool", "tool": "book_room", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:21.783237+00:00", "turn_id": "a3f2f17e506d400d83d56483c576fd14", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:21.838468+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.841117+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.842614+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.843334+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:21.844145+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:21.844967+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:21.845796+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.847221+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.847893+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:21.859846+00:00", "turn_id": "489d30ac9d894f019716a6505e608368", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:21.862583+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.869448+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "confirmation", "decision": "approved", "tool": "book_room"}
+{"timestamp": "2026-12-11T08:20:21.871411+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "lifecycle", "stage": "act", "tool": "book_room", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.872676+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "lifecycle", "stage": "observe", "tool": "book_room", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.873414+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "tool", "tool": "book_room", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:21.880909+00:00", "turn_id": "c6ca0ea35df0470eb6dfaf05ca1dccde", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:21.932836+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.933761+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.935319+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.936113+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:21.937007+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.938891+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:21.941171+00:00", "turn_id": "4e07b0de3caf41118a5ec721281480be", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 4}
+{"timestamp": "2026-12-11T08:20:21.943112+00:00", "turn_id": "16535be9202948c9a2febe1c1a19eeda", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:21.946034+00:00", "turn_id": "16535be9202948c9a2febe1c1a19eeda", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.004997+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.007466+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.008872+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.009556+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.010400+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.011151+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.011871+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.013390+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.014132+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.014895+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.015859+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.016622+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.018116+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.018848+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.039049+00:00", "turn_id": "ba3ec063f427419691b84a118adfc2b0", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.041582+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.046644+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "confirmation", "decision": "approved", "tool": "book_room"}
+{"timestamp": "2026-12-11T08:20:22.047675+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "lifecycle", "stage": "act", "tool": "book_room", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.049781+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "lifecycle", "stage": "observe", "tool": "book_room", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.051599+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "tool", "tool": "book_room", "status": "returned", "latency_ms": 4}
+{"timestamp": "2026-12-11T08:20:22.060144+00:00", "turn_id": "c6c3eb854bb94048bfa79196a18f76b3", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.114107+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.115117+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.117382+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.118371+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.119513+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.121209+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.121996+00:00", "turn_id": "1b02d5b7b01749a893eadaa1c359253d", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.131621+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.135792+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "confirmation", "decision": "approved", "tool": "book_room"}
+{"timestamp": "2026-12-11T08:20:22.137341+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "lifecycle", "stage": "act", "tool": "book_room", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.139970+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "lifecycle", "stage": "observe", "tool": "book_room", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.143123+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "tool", "tool": "book_room", "status": "returned", "latency_ms": 6}
+{"timestamp": "2026-12-11T08:20:22.156656+00:00", "turn_id": "a90c3599fc6b4ef48edd8b53a3bbfeb4", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.159243+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.160460+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.162552+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.163585+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.165354+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.168070+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.169077+00:00", "turn_id": "5f634aaa0e2846679758b37a51de806d", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 4}
+{"timestamp": "2026-12-11T08:20:22.224890+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.227489+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.229917+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.231035+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 4}
+{"timestamp": "2026-12-11T08:20:22.232239+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.234257+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.235179+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.236846+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.237663+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.246541+00:00", "turn_id": "71f2fbb6228a49ff97832deee53d323a", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.247574+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.251419+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "confirmation", "decision": "approved", "tool": "book_room"}
+{"timestamp": "2026-12-11T08:20:22.252567+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "lifecycle", "stage": "act", "tool": "book_room", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.253714+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "lifecycle", "stage": "observe", "tool": "book_room", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.254644+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "tool", "tool": "book_room", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.264667+00:00", "turn_id": "a8d53f07660f4a3c8899557074345afc", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.266043+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.269167+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.270755+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.271614+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.272555+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.273515+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.274453+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.276036+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.276930+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.277845+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.278714+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "plan", "action_type": "reply", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.279581+00:00", "turn_id": "70db15d2d1364c1dafeac024d13a7e95", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.333457+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.334666+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.336371+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.337261+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.338353+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.339948+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.340761+00:00", "turn_id": "51f0bdf97310412197c96297358e868c", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.428356+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.433730+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.436626+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.438519+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 5}
+{"timestamp": "2026-12-11T08:20:22.439700+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.441015+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.442233+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.444269+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "observe", "tool": "check_room_availability", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.445643+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "tool", "tool": "check_room_availability", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.447341+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.448565+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "plan", "action_type": "reply", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.450345+00:00", "turn_id": "9c9b8a4e25ed496a829bb7a3a6cb4da2", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.512254+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.513307+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.515075+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.516075+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.517658+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.519341+00:00", "turn_id": "f5118f9fb14d40f19fdd19cc3f41ec6c", "type": "tool", "tool": "check_room_availability", "status": "error", "latency_ms": 2}
+{"timestamp": "2026-12-11T08:20:22.520483+00:00", "turn_id": "2a3728d5d74e40f483c635f89e0cf1e9", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.522637+00:00", "turn_id": "2a3728d5d74e40f483c635f89e0cf1e9", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.638716+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.641897+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.643735+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.644658+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.645627+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.646955+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "plan", "action_type": "book_room", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.649239+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "act", "tool": "check_room_availability", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.652031+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "tool", "tool": "check_room_availability", "status": "error", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.656502+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "prompt_experiment", "prompt_version": "system_prompt.txt", "prompt_style": "zero-shot", "model": "scripted", "temperature": null, "test_configuration": "Task2"}
+{"timestamp": "2026-12-11T08:20:22.660488+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "plan", "action_type": "reply", "status": "validated"}
+{"timestamp": "2026-12-11T08:20:22.665383+00:00", "turn_id": "052feec08ae5404c8cf70cf68f3c6d7a", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.670449+00:00", "turn_id": "c84245023aab40d183d1764ca7fddf69", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.677281+00:00", "turn_id": "c84245023aab40d183d1764ca7fddf69", "type": "lifecycle", "stage": "respond", "status": "completed"}
+{"timestamp": "2026-12-11T08:20:22.755955+00:00", "turn_id": "ccd24862fe0f44bc91fdad8fb05ce764", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.756920+00:00", "turn_id": "ccd24862fe0f44bc91fdad8fb05ce764", "type": "lifecycle", "stage": "act", "tool": "get_employee_memory", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.758687+00:00", "turn_id": "ccd24862fe0f44bc91fdad8fb05ce764", "type": "lifecycle", "stage": "observe", "tool": "get_employee_memory", "status": "result_received"}
+{"timestamp": "2026-12-11T08:20:22.759493+00:00", "turn_id": "ccd24862fe0f44bc91fdad8fb05ce764", "type": "tool", "tool": "get_employee_memory", "status": "returned", "latency_ms": 3}
+{"timestamp": "2026-12-11T08:20:22.820975+00:00", "turn_id": "e42d841ed59e4bb984472ec732861951", "type": "lifecycle", "stage": "understand", "status": "started"}
+{"timestamp": "2026-12-11T08:20:22.823936+00:00", "turn_id": "e42d841ed59e4bb984472ec732861951", "type": "lifecycle", "stage": "respond", "status": "completed"}
