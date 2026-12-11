@@ -1,0 +1,456 @@
+SERVICEMATE - GROUP 108
+MINI PROJECT 1 - GIT COMMIT HISTORY
+Repository: https://github.com/2025aa05512/ServiceMate_Group108
+
+CONTRIBUTION SUMMARY
+====================
+    16	Nikhitha Garimella
+    13	2025aa05497
+     6	2025AA05672
+     5	2025aa05745
+     1	gnikhitha07
+
+DETAILED COMMIT HISTORY
+=======================
+------------------------------------------------------------
+Commit ID : bab880df03b827a5bfbff745eebafc984e0fdc87
+Author    : 2025aa05497
+Date      : 2026-12-11 14:08:11
+Message   : Merge pull request #1 from 2025aa05512/DEV
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/bab880df03b827a5bfbff745eebafc984e0fdc87
+Files Modified:
+------------------------------------------------------------
+Commit ID : b06a9e1fa22e5269c3456287bcc8a3c0d077128d
+Author    : 2025aa05497
+Date      : 2026-12-11 13:52:27
+Message   : Comparision
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/b06a9e1fa22e5269c3456287bcc8a3c0d077128d
+Files Modified:
+A	evaluation/baseline_comparison.py
+A	logs/task3c_dryrun/comparison_cases.csv
+A	logs/task3c_dryrun/comparison_summary.csv
+A	logs/task3c_dryrun/servicemate_20261211.jsonl
+
+------------------------------------------------------------
+Commit ID : 051765f4f919d3bdf7b00fad9812738d0632ed94
+Author    : Nikhitha Garimella
+Date      : 2026-12-11 01:29:11
+Message   : lab logs added
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/051765f4f919d3bdf7b00fad9812738d0632ed94
+Files Modified:
+A	.gitattributes
+A	logs/prayogshala/README.md
+A	logs/prayogshala/cost-replay/servicemate_task5_fallback.jsonl
+A	logs/prayogshala/model-comparison/gemini-3.1-flash-lite/model_comparison.csv
+A	logs/prayogshala/model-comparison/gemini-3.1-flash-lite/servicemate_20261210.jsonl
+A	logs/prayogshala/prompt-comparison/prompt_comparison.csv
+A	logs/prayogshala/prompt-comparison/servicemate_20261210.jsonl
+A	logs/prayogshala/task6/live_results.json
+A	logs/prayogshala/temperature/servicemate_20261210.jsonl
+A	logs/prayogshala/temperature/temperature_results.csv
+A	logs/prayogshala/ui-case10/servicemate_20261210.jsonl
+A	logs/prayogshala/ui-case10/streamlit-server.log
+A	logs/prayogshala/ui/servicemate_20261210.jsonl
+A	logs/prayogshala/ui/streamlit-server.log
+
+------------------------------------------------------------
+Commit ID : 45a5d65dbb3e26677c6c8b71082edc2f7d4d1ba6
+Author    : Nikhitha Garimella
+Date      : 2026-12-11 01:10:17
+Message   : updated report and cost estimations
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/45a5d65dbb3e26677c6c8b71082edc2f7d4d1ba6
+Files Modified:
+M	evaluation/task1_token_report.py
+A	logs/task1_token_summary.csv
+M	task5_evidence/calculate_cost.py
+A	task5_evidence/monthly_cost_estimates.csv
+
+------------------------------------------------------------
+Commit ID : 00d708f2097db62d385c015f92fc6b7baf0af5ee
+Author    : Nikhitha Garimella
+Date      : 2026-12-11 00:37:47
+Message   : mutliple actions at once implemented
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/00d708f2097db62d385c015f92fc6b7baf0af5ee
+Files Modified:
+M	agent.py
+M	prompts/system_prompt.txt
+M	tests/test_agent.py
+
+------------------------------------------------------------
+Commit ID : 2faab170e7dbaa49a36ecb68cf0d34fa8219cf7c
+Author    : Nikhitha Garimella
+Date      : 2026-12-11 00:27:23
+Message   : maintenance flow fixed
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/2faab170e7dbaa49a36ecb68cf0d34fa8219cf7c
+Files Modified:
+M	agent.py
+M	room_request.py
+M	tests/test_agent.py
+M	tools/maintenance.py
+
+------------------------------------------------------------
+Commit ID : 3044579abb275f77f5c042a59b1ebc89202073d9
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 23:45:00
+Message   : cancel workflow updated
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/3044579abb275f77f5c042a59b1ebc89202073d9
+Files Modified:
+M	agent.py
+M	tests/test_agent.py
+
+------------------------------------------------------------
+Commit ID : 3bdb49bd32d3ce969533c944d9a253b269d9976d
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 19:49:59
+Message   : fixes for availability flow
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/3bdb49bd32d3ce969533c944d9a253b269d9976d
+Files Modified:
+M	README.md
+M	agent.py
+M	context_manager.py
+M	database/seed_data.py
+M	logs/local-dry-run/servicemate_20261210.jsonl
+M	room_request.py
+M	tests/test_streamlit.py
+
+------------------------------------------------------------
+Commit ID : 90ee6a425c74e7b48ce498de04b388279007c0c2
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 19:31:49
+Message   : updated fix for booking workflow
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/90ee6a425c74e7b48ce498de04b388279007c0c2
+Files Modified:
+A	.vscode/settings.json
+M	agent.py
+M	app.py
+A	logs/local-dry-run/servicemate_20261210.jsonl
+M	tests/test_streamlit.py
+M	tools/booking.py
+
+------------------------------------------------------------
+Commit ID : e19097312ed17e643281d730892ebd7bfa12c856
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 19:16:02
+Message   : updated fixes for agent
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/e19097312ed17e643281d730892ebd7bfa12c856
+Files Modified:
+M	.env.example
+M	README.md
+M	agent.py
+M	llm_handler.py
+M	prompts/system_prompt.txt
+M	tests/test_agent.py
+M	tests/test_streamlit.py
+
+------------------------------------------------------------
+Commit ID : 3fe2d112874e7eb802c085814b30e0391bfd5391
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 18:00:04
+Message   : updated system prompt
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/3fe2d112874e7eb802c085814b30e0391bfd5391
+Files Modified:
+M	prompts/system_prompt.txt
+A	prompts/system_prompt_v1.txt
+
+------------------------------------------------------------
+Commit ID : c5b39ecaa3089eed6ec2573e5f971c951f16a18a
+Author    : Nikhitha Garimella
+Date      : 2026-12-10 17:52:39
+Message   : model comparision code is implemeted
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/c5b39ecaa3089eed6ec2573e5f971c951f16a18a
+Files Modified:
+A	task5_evidence/calculate_cost.py
+A	task5_evidence/model_comparison.py
+
+------------------------------------------------------------
+Commit ID : 57439178bfcb5c1180b63ce120bfe83893750a8d
+Author    : 2025aa05497
+Date      : 2026-12-10 17:24:44
+Message   : README.md is updated
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/57439178bfcb5c1180b63ce120bfe83893750a8d
+Files Modified:
+M	README.md
+
+------------------------------------------------------------
+Commit ID : f5402325e9b11ff165cc77c5524c69c965bd1c81
+Author    : 2025aa05745
+Date      : 2026-12-10 08:19:50
+Message   : Added tests
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/f5402325e9b11ff165cc77c5524c69c965bd1c81
+Files Modified:
+A	tests/check_restart_state.py
+A	tests/test_task3_evidence.py
+
+------------------------------------------------------------
+Commit ID : 82975ab5d5c797a6d990220a93081a0d4b59b04b
+Author    : 2025aa05497
+Date      : 2026-12-10 01:38:44
+Message   : Update agent.py
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/82975ab5d5c797a6d990220a93081a0d4b59b04b
+Files Modified:
+M	agent.py
+
+------------------------------------------------------------
+Commit ID : 550711c887352c9627b2aad2549c89166ad43c45
+Author    : 2025aa05497
+Date      : 2026-12-10 01:22:37
+Message   : Updated agent.py
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/550711c887352c9627b2aad2549c89166ad43c45
+Files Modified:
+M	agent.py
+
+------------------------------------------------------------
+Commit ID : 24968791b2571b6f997dde177b03b7d73b450256
+Author    : 2025AA05672
+Date      : 2026-12-10 01:21:24
+Message   : Updated memory evidence file
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/24968791b2571b6f997dde177b03b7d73b450256
+Files Modified:
+M	context_manager.py
+A	evaluation/prompt_comparison_cases.json
+A	task4_evidence/compare_short_term.py
+A	task6_evidence/live_context_check.py
+A	tests/test_task6_context.py
+
+------------------------------------------------------------
+Commit ID : add51d4e945e5bfcbc67e901e3601b9fd00f6f37
+Author    : 2025aa05497
+Date      : 2026-12-10 00:14:57
+Message   : Merge branch 'DEV' of https://github.com/2025aa05512/ServiceMate_Group108 into DEV
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/add51d4e945e5bfcbc67e901e3601b9fd00f6f37
+Files Modified:
+------------------------------------------------------------
+Commit ID : 081c85055e13e7daf542a06484883e916300003d
+Author    : 2025aa05497
+Date      : 2026-12-10 00:14:49
+Message   : Updated prompt manager
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/081c85055e13e7daf542a06484883e916300003d
+Files Modified:
+M	prompt_manager.py
+
+------------------------------------------------------------
+Commit ID : 64dc3ea336ce7c59d2d86506053e334fecaa4bd8
+Author    : 2025AA05672
+Date      : 2026-12-09 23:57:29
+Message   : Added token_report.py for evidence
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/64dc3ea336ce7c59d2d86506053e334fecaa4bd8
+Files Modified:
+A	evaluation/task1_token_report.py
+
+------------------------------------------------------------
+Commit ID : 33f1777a410078384bcdc74112337508fd7f30a9
+Author    : 2025aa05497
+Date      : 2026-12-09 23:54:15
+Message   : Updation of agent.py
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/33f1777a410078384bcdc74112337508fd7f30a9
+Files Modified:
+M	agent.py
+
+------------------------------------------------------------
+Commit ID : afccbb2d981b86625909a4bfb29f3d7eda68b40e
+Author    : 2025aa05497
+Date      : 2026-12-09 14:35:41
+Message   : Gemini key
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/afccbb2d981b86625909a4bfb29f3d7eda68b40e
+Files Modified:
+------------------------------------------------------------
+Commit ID : 3ad51397ccfa5c28387b816658baf01e959e26da
+Author    : Nikhitha Garimella
+Date      : 2026-12-09 01:52:43
+Message   : fixes for booking and maintenance ticket creations
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/3ad51397ccfa5c28387b816658baf01e959e26da
+Files Modified:
+M	.env.example
+M	.gitignore
+M	README.md
+M	agent.py
+M	app.py
+M	context_manager.py
+M	conversation_state.py
+M	database/db.py
+M	database/schema.sql
+M	database/seed_data.py
+M	evaluation/metrics.py
+M	llm_handler.py
+M	prompts/system_prompt.txt
+M	requirements.txt
+A	room_request.py
+A	tests/test_agent.py
+M	tests/test_cases.json
+A	tests/test_streamlit.py
+M	tools/__init__.py
+M	tools/availability.py
+M	tools/booking.py
+M	tools/maintenance.py
+M	tools/memory_tools.py
+M	utils/logger.py
+
+------------------------------------------------------------
+Commit ID : 8e2a60933bb4f0bd10b3f1c32b7d48287f17e792
+Author    : 2025aa05497
+Date      : 2026-12-08 23:35:23
+Message   : Updated with the gemini key
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/8e2a60933bb4f0bd10b3f1c32b7d48287f17e792
+Files Modified:
+M	.env.example
+
+------------------------------------------------------------
+Commit ID : 6f4acee2b760de31698f4770546912e8ea5d768d
+Author    : Nikhitha Garimella
+Date      : 2026-12-08 23:31:56
+Message   : implemented evaluation metrics validation
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/6f4acee2b760de31698f4770546912e8ea5d768d
+Files Modified:
+A	evaluation/metrics.py
+
+------------------------------------------------------------
+Commit ID : 81a947b4459b22a46d6f6d0a2186861f84d0442d
+Author    : 2025aa05745
+Date      : 2026-12-08 18:00:33
+Message   : Merge branch 'DEV' of https://github.com/2025aa05512/ServiceMate_Group108 into DEV
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/81a947b4459b22a46d6f6d0a2186861f84d0442d
+Files Modified:
+------------------------------------------------------------
+Commit ID : a793bbf3f48cce0442490b852c7d8533bebdeccf
+Author    : 2025aa05745
+Date      : 2026-12-08 18:00:22
+Message   : Added the test and gitkeep
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/a793bbf3f48cce0442490b852c7d8533bebdeccf
+Files Modified:
+A	logs/.gitkeep
+A	tests/run_tests.py
+
+------------------------------------------------------------
+Commit ID : a846efb61bf902dc42d13c1e1b29b5d64cb673ac
+Author    : 2025AA05672
+Date      : 2026-12-08 23:24:36
+Message   : Added 2 memory files
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/a846efb61bf902dc42d13c1e1b29b5d64cb673ac
+Files Modified:
+M	memory/long_term.py
+M	memory/short_term.py
+
+------------------------------------------------------------
+Commit ID : 02e10b0d1ccebda3005fce58f6de6008fff59df9
+Author    : 2025AA05672
+Date      : 2026-12-08 23:23:09
+Message   : Added 2 memory files - long_term.py, short_term.py
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/02e10b0d1ccebda3005fce58f6de6008fff59df9
+Files Modified:
+A	memory/long_term.py
+A	memory/short_term.py
+
+------------------------------------------------------------
+Commit ID : c6ec33646ea1610e14967f930463a73ac12ebee6
+Author    : Nikhitha Garimella
+Date      : 2026-12-08 23:19:46
+Message   : Merge branch 'DEV' of https://github.com/2025aa05512/ServiceMate_Group108 into DEV
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/c6ec33646ea1610e14967f930463a73ac12ebee6
+Files Modified:
+------------------------------------------------------------
+Commit ID : b9cec6f45e5c9d85a583a2dbd792ef88106de41e
+Author    : Nikhitha Garimella
+Date      : 2026-12-08 23:19:23
+Message   : implemented init function to call the hotel booking methods
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/b9cec6f45e5c9d85a583a2dbd792ef88106de41e
+Files Modified:
+A	tools/__init__.py
+
+------------------------------------------------------------
+Commit ID : ac5bbf94395cfd1b4c69a6482eb57ec33da42bf1
+Author    : 2025aa05497
+Date      : 2026-12-08 23:17:26
+Message   : Added LLM handler and Prompt manager
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/ac5bbf94395cfd1b4c69a6482eb57ec33da42bf1
+Files Modified:
+A	llm_handler.py
+A	prompt_manager.py
+
+------------------------------------------------------------
+Commit ID : 3a249c7da8a6afea8b4373a185aaf570867f5eb4
+Author    : 2025aa05745
+Date      : 2026-12-08 17:40:01
+Message   : Merge branch 'DEV' of https://github.com/2025aa05512/ServiceMate_Group108 into DEV -m "added the changes"
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/3a249c7da8a6afea8b4373a185aaf570867f5eb4
+Files Modified:
+------------------------------------------------------------
+Commit ID : 1a5b08ffb060f0474fd4af24d5f85b667f7ad97d
+Author    : 2025aa05745
+Date      : 2026-12-08 17:32:22
+Message   : added the changes
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/1a5b08ffb060f0474fd4af24d5f85b667f7ad97d
+Files Modified:
+A	prompts/system_prompt.txt
+A	tests/test_cases.json
+A	utils/logger.py
+
+------------------------------------------------------------
+Commit ID : e3f89c5a73f83a1d0032a54537023caa4167e65b
+Author    : 2025AA05672
+Date      : 2026-12-08 22:57:51
+Message   : Created app.py File
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/e3f89c5a73f83a1d0032a54537023caa4167e65b
+Files Modified:
+A	app.py
+
+------------------------------------------------------------
+Commit ID : ec126c4134c2b09bfa0f00fe1541f4adf1a3ea81
+Author    : 2025aa05497
+Date      : 2026-12-07 22:47:59
+Message   : Added agent code
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/ec126c4134c2b09bfa0f00fe1541f4adf1a3ea81
+Files Modified:
+A	agent.py
+
+------------------------------------------------------------
+Commit ID : c570bc86fbfafe9bfd9d6d956b07703465fb920a
+Author    : 2025AA05672
+Date      : 2026-12-07 22:42:19
+Message   : Added Context Manager method
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/c570bc86fbfafe9bfd9d6d956b07703465fb920a
+Files Modified:
+A	context_manager.py
+
+------------------------------------------------------------
+Commit ID : 9b09a2bcf18724456920baa9ef1bebf9085b3748
+Author    : 2025aa05497
+Date      : 2026-12-07 22:39:21
+Message   : Added Requirement.txt and conversation_state.py
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/9b09a2bcf18724456920baa9ef1bebf9085b3748
+Files Modified:
+A	.env.example
+A	.gitignore
+A	conversation_state.py
+A	requirements.txt
+
+------------------------------------------------------------
+Commit ID : 34d2828c250384447b9d6ae23427ba10b69bc3e3
+Author    : Nikhitha Garimella
+Date      : 2026-12-07 22:27:47
+Message   : python functions for booking
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/34d2828c250384447b9d6ae23427ba10b69bc3e3
+Files Modified:
+A	tools/availability.py
+A	tools/booking.py
+A	tools/maintenance.py
+A	tools/memory_tools.py
+
+------------------------------------------------------------
+Commit ID : b277c9d6d86ab3d881860ecdd34231ff89f050d6
+Author    : Nikhitha Garimella
+Date      : 2026-12-07 22:24:45
+Message   : initial database schema commit
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/b277c9d6d86ab3d881860ecdd34231ff89f050d6
+Files Modified:
+A	database/db.py
+A	database/schema.sql
+A	database/seed_data.py
+
+------------------------------------------------------------
+Commit ID : 53ee0c138ed25d003b528d7cbcde6ef924503f2a
+Author    : gnikhitha07
+Date      : 2026-12-07 15:28:10
+Message   : Initial commit
+Link      : https://github.com/2025aa05512/ServiceMate_Group108/commit/53ee0c138ed25d003b528d7cbcde6ef924503f2a
+Files Modified:
+A	README.md
